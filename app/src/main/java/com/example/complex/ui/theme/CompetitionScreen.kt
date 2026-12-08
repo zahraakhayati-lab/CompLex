@@ -95,7 +95,7 @@ fun CompetitionScreen(
     }
 
     when (phase) {
-        "intro" -> CompetitionIntro(onStart = { phase = "play" })
+        "intro" -> CompetitionIntro(onStart = { phase = "play" }, onBackToHome = onBackToHome)
         "play" -> CompetitionPlay(
             timeLeft = timeLeft,
             score = score,
@@ -122,22 +122,26 @@ fun CompetitionScreen(
 }
 
 @Composable
-private fun CompetitionIntro(onStart: () -> Unit) {
+private fun CompetitionIntro(onStart: () -> Unit, onBackToHome: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().background(BgColor).statusBarsPadding().padding(22.dp)
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Icon(Icons.Default.Star, null, tint = Color.Gray, modifier = Modifier.size(32.dp))
+        // ✅ هدر با دکمه ضربدر
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBackToHome) {
+                Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray, modifier = Modifier.size(28.dp))
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Pill("5", Icons.Default.Favorite, Color.Red)
                 Pill("1240", Icons.Default.Bolt, Purple)
             }
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
         Text("Competition", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.Black)
         Spacer(Modifier.height(16.dp))
 
+        // Hero Card
         Surface(shape = RoundedCornerShape(22.dp), color = Blue, shadowElevation = 8.dp) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -163,6 +167,7 @@ private fun CompetitionIntro(onStart: () -> Unit) {
 
         Spacer(Modifier.height(24.dp))
 
+        // Rules (وسط‌چین)
         RuleRow(Icons.Default.Check, "Each correct answer adds 1 to your score", Blue, BlueTile)
         Spacer(modifier = Modifier.height(12.dp))
         RuleRow(Icons.Default.Bolt, "Every point is worth 8 XP, up to 80 XP per round", Purple, PurpleTile)
@@ -210,7 +215,6 @@ private fun RuleRow(icon: ImageVector, text: String, tint: Color, tileColor: Col
         Row(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
-            // ✅ محتوا وسط‌چین می‌شود اما متن چپ‌چین باقی می‌ماند
             horizontalArrangement = Arrangement.Center
         ) {
             Box(modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tileColor), contentAlignment = Alignment.Center) {
@@ -222,7 +226,6 @@ private fun RuleRow(icon: ImageVector, text: String, tint: Color, tileColor: Col
                 fontSize = 14.sp,
                 color = TitleColor,
                 fontWeight = FontWeight.Medium
-                // ✅ textAlign حذف شد تا چپ‌چین بماند
             )
         }
     }
