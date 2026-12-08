@@ -1,4 +1,3 @@
-
 package com.example.complex.ui
 
 import androidx.compose.foundation.BorderStroke
@@ -33,7 +32,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -50,10 +48,10 @@ private val LogoutRed = Color(0xFFE02020)
 fun ProfileDashboardScreen(
     fullName: String,
     email: String,
-    level: Int = 3,
+    level: Int,
+    hearts: Int,
+    points: Int,
     userLevelTitle: String? = null,
-    hearts: Int = 5,
-    points: Int = 0,
     selectedAvatar: Int? = null,
     avatarResIds: List<Int> = emptyList(),
     onAvatarSelected: (Int) -> Unit = {},
@@ -64,10 +62,7 @@ fun ProfileDashboardScreen(
 ) {
     var showAvatarPicker by remember { mutableStateOf(false) }
 
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = Color.White
-    ) {
+    Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -76,10 +71,7 @@ fun ProfileDashboardScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Surface(
                     onClick = onBack,
                     shape = CircleShape,
@@ -88,41 +80,17 @@ fun ProfileDashboardScreen(
                     modifier = Modifier.size(36.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
-                            tint = Color(0xFF8FA0AE),
-                            modifier = Modifier.size(20.dp)
-                        )
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color(0xFF8FA0AE), modifier = Modifier.size(20.dp))
                     }
                 }
-
                 Spacer(modifier = Modifier.weight(1f))
-
-                ProfileStatChip(
-                    Icons.Filled.Favorite,
-                    Color(0xFFE53935),
-                    hearts.toString()
-                )
-
+                ProfileStatChip(Icons.Filled.Favorite, Color(0xFFE53935), hearts.toString())
                 Spacer(modifier = Modifier.width(12.dp))
-
-                ProfileStatChip(
-                    Icons.Filled.Bolt,
-                    Color(0xFF7C5CFA),
-                    points.toString()
-                )
+                ProfileStatChip(Icons.Filled.Bolt, Color(0xFF7C5CFA), points.toString())
             }
 
             Spacer(modifier = Modifier.height(28.dp))
-
-            Text(
-                text = "Dashboard",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TitleColor
-            )
-
+            Text("Dashboard", fontSize = 24.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
             Spacer(modifier = Modifier.height(28.dp))
 
             Surface(
@@ -132,39 +100,20 @@ fun ProfileDashboardScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.padding(
-                        horizontal = 16.dp,
-                        vertical = 22.dp
-                    ),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Box(modifier = Modifier.size(80.dp)) {
-                        if (
-                            selectedAvatar != null &&
-                            selectedAvatar in avatarResIds.indices
-                        ) {
-                            ProfileAvatarImage(
-                                index = selectedAvatar,
-                                avatarResIds = avatarResIds,
-                                modifier = Modifier.fillMaxSize()
-                            )
+                        if (selectedAvatar != null && selectedAvatar in avatarResIds.indices) {
+                            ProfileAvatarImage(index = selectedAvatar, avatarResIds = avatarResIds, modifier = Modifier.fillMaxSize())
                         } else {
                             Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(CircleShape)
-                                    .background(SoftBlue),
+                                modifier = Modifier.fillMaxSize().clip(CircleShape).background(SoftBlue),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Person,
-                                    contentDescription = null,
-                                    tint = BrandBlue,
-                                    modifier = Modifier.size(44.dp)
-                                )
+                                Icon(Icons.Outlined.Person, null, tint = BrandBlue, modifier = Modifier.size(44.dp))
                             }
                         }
-
                         Box(
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
@@ -172,60 +121,26 @@ fun ProfileDashboardScreen(
                                 .clip(CircleShape)
                                 .background(BrandBlue)
                                 .border(2.dp, Color.White, CircleShape)
-                                .clickable {
-                                    showAvatarPicker = true
-                                },
+                                .clickable { showAvatarPicker = true },
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Edit,
-                                contentDescription = "Edit photo",
-                                tint = Color.White,
-                                modifier = Modifier.size(14.dp)
-                            )
+                            Icon(Icons.Outlined.Edit, "Edit photo", tint = Color.White, modifier = Modifier.size(14.dp))
                         }
                     }
-
                     Spacer(modifier = Modifier.height(14.dp))
-
-                    Text(
-                        text = fullName,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TitleColor
-                    )
-
+                    Text(fullName, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
                     Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = email,
-                        fontSize = 12.sp,
-                        color = SubtitleColor
-                    )
-
+                    Text(email, fontSize = 12.sp, color = SubtitleColor)
                     Spacer(modifier = Modifier.height(14.dp))
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         InfoPill("Level $level")
-
-                        if (userLevelTitle != null) {
-                            InfoPill(userLevelTitle)
-                        }
+                        if (userLevelTitle != null) InfoPill(userLevelTitle)
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(32.dp))
-
-            Text(
-                text = "Account",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TitleColor
-            )
-
+            Text("Account", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
             Spacer(modifier = Modifier.height(14.dp))
 
             Surface(
@@ -235,53 +150,23 @@ fun ProfileDashboardScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {
-                    AccountRow(
-                        icon = Icons.Outlined.Person,
-                        title = "Full Name",
-                        value = fullName,
-                        onClick = onFullNameClick
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                        color = Color(0xFFE6E6E6)
-                    )
-
-                    AccountRow(
-                        icon = Icons.Outlined.Lock,
-                        title = "Password",
-                        value = "********",
-                        onClick = onPasswordClick
-                    )
+                    AccountRow(icon = Icons.Outlined.Person, title = "Full Name", value = fullName, onClick = onFullNameClick)
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 14.dp), color = Color(0xFFE6E6E6))
+                    AccountRow(icon = Icons.Outlined.Lock, title = "Password", value = "********", onClick = onPasswordClick)
                 }
             }
 
             Spacer(modifier = Modifier.height(32.dp))
-
             OutlinedButton(
                 onClick = onLogOut,
                 shape = RoundedCornerShape(20.dp),
                 border = BorderStroke(1.dp, Color(0xFF7A7A7A)),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = LogoutRed
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(44.dp)
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = LogoutRed),
+                modifier = Modifier.fillMaxWidth().height(44.dp)
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.Logout,
-                    contentDescription = null,
-                    modifier = Modifier.size(22.dp)
-                )
-
+                Icon(Icons.AutoMirrored.Outlined.Logout, null, modifier = Modifier.size(22.dp))
                 Spacer(modifier = Modifier.width(10.dp))
-
-                Text(
-                    text = "Log Out",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+                Text("Log Out", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -290,9 +175,7 @@ fun ProfileDashboardScreen(
         ProfileAvatarPickerDialog(
             avatarResIds = avatarResIds,
             currentAvatar = selectedAvatar,
-            onDismiss = {
-                showAvatarPicker = false
-            },
+            onDismiss = { showAvatarPicker = false },
             onApply = { index ->
                 onAvatarSelected(index)
                 showAvatarPicker = false
@@ -312,9 +195,7 @@ private fun ProfileAvatarImage(
             painter = painterResource(id = avatarResIds[index]),
             contentDescription = "Profile avatar",
             contentScale = ContentScale.Crop,
-            modifier = modifier
-                .clip(CircleShape)
-                .border(2.dp, CardBorder, CircleShape)
+            modifier = modifier.clip(CircleShape).border(2.dp, CardBorder, CircleShape)
         )
     }
 }
@@ -326,42 +207,18 @@ private fun ProfileAvatarPickerDialog(
     onDismiss: () -> Unit,
     onApply: (Int) -> Unit
 ) {
-    var selectedIndex by remember(currentAvatar) {
-        mutableIntStateOf(currentAvatar ?: 0)
-    }
+    var selectedIndex by remember(currentAvatar) { mutableIntStateOf(currentAvatar ?: 0) }
 
     Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = Color.White,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "Choose your avatar",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TitleColor
-                )
-
+        Surface(shape = RoundedCornerShape(24.dp), color = Color.White, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Choose your avatar", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = TitleColor)
                 Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = "Select your favorite profile picture",
-                    fontSize = 13.sp,
-                    color = SubtitleColor
-                )
-
+                Text("Select your favorite profile picture", fontSize = 13.sp, color = SubtitleColor)
                 Spacer(modifier = Modifier.height(20.dp))
-
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(3),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 260.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 260.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -375,46 +232,22 @@ private fun ProfileAvatarPickerDialog(
                                 .clip(CircleShape)
                                 .border(
                                     width = if (selectedIndex == index) 4.dp else 1.dp,
-                                    color = if (selectedIndex == index) {
-                                        BrandBlue
-                                    } else {
-                                        CardBorder
-                                    },
+                                    color = if (selectedIndex == index) BrandBlue else CardBorder,
                                     shape = CircleShape
                                 )
-                                .clickable {
-                                    selectedIndex = index
-                                }
+                                .clickable { selectedIndex = index }
                         )
                     }
                 }
-
                 Spacer(modifier = Modifier.height(22.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Cancel")
-                    }
-
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
                     Button(
-                        onClick = {
-                            onApply(selectedIndex)
-                        },
-                        enabled = avatarResIds.isNotEmpty() &&
-                                selectedIndex in avatarResIds.indices,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = BrandBlue
-                        ),
+                        onClick = { onApply(selectedIndex) },
+                        enabled = avatarResIds.isNotEmpty() && selectedIndex in avatarResIds.indices,
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandBlue),
                         modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Apply")
-                    }
+                    ) { Text("Apply") }
                 }
             }
         }
@@ -422,119 +255,36 @@ private fun ProfileAvatarPickerDialog(
 }
 
 @Composable
-private fun ProfileStatChip(
-    icon: ImageVector,
-    tint: Color,
-    text: String
-) {
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = Color.White,
-        border = BorderStroke(1.dp, CardBorder)
-    ) {
-        Row(
-            modifier = Modifier.padding(
-                horizontal = 16.dp,
-                vertical = 8.dp
-            ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.size(20.dp)
-            )
-
+private fun ProfileStatChip(icon: ImageVector, tint: Color, text: String) {
+    Surface(shape = RoundedCornerShape(50), color = Color.White, border = BorderStroke(1.dp, CardBorder)) {
+        Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = tint, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(10.dp))
-
-            Text(
-                text = text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = TitleColor
-            )
+            Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TitleColor)
         }
     }
 }
 
 @Composable
 private fun InfoPill(text: String) {
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = SoftBlue
-    ) {
-        Text(
-            text = text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            color = BrandBlue,
-            modifier = Modifier.padding(
-                horizontal = 20.dp,
-                vertical = 8.dp
-            )
-        )
+    Surface(shape = RoundedCornerShape(50), color = SoftBlue) {
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = BrandBlue, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
     }
 }
 
 @Composable
-private fun AccountRow(
-    icon: ImageVector,
-    title: String,
-    value: String,
-    onClick: () -> Unit
-) {
+private fun AccountRow(icon: ImageVector, title: String, value: String, onClick: () -> Unit) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 18.dp),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = BrandBlue,
-            modifier = Modifier.size(30.dp)
-        )
-
+        Icon(icon, null, tint = BrandBlue, modifier = Modifier.size(30.dp))
         Spacer(modifier = Modifier.width(18.dp))
-
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TitleColor
-            )
-
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
             Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = value,
-                fontSize = 12.sp,
-                color = NoteGray
-            )
+            Text(value, fontSize = 12.sp, color = NoteGray)
         }
-
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = BrandBlue
-        )
-    }
-}
-
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-private fun ProfileDashboardScreenPreview() {
-    MaterialTheme {
-        ProfileDashboardScreen(
-            fullName = "Example User",
-            email = "user@example.com",
-            userLevelTitle = "University student",
-            onBack = {},
-            onLogOut = {}
-        )
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = BrandBlue)
     }
 }
