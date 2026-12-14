@@ -5,7 +5,28 @@ const LearningPath = require('../models/LearningPath');
 exports.getLearningPath = async (req, res) => {
     try {
         const paths = await LearningPath.find().populate('words');
-        res.status(200).json(paths);
+        if (paths.length > 0) {
+            return res.status(200).json(paths);
+        }
+
+        // Safe read-only fallback: keep learning usable when the database has not been seeded.
+        return res.status(200).json([{
+            _id: 'default-programming-path',
+            title: 'The Programming Process',
+            description: 'Learn the basics of programming',
+            category: 'Programming',
+            words: [
+                { _id: 'word-algorithm', englishWord: 'Algorithm', definition: 'A process or set of rules.', example: 'We need a better algorithm.', category: 'Programming', difficulty: 'Intermediate' },
+                { _id: 'word-array', englishWord: 'Array', definition: 'A data structure holding elements.', example: 'The array contains 10 numbers.', category: 'Data Structures', difficulty: 'Beginner' },
+                { _id: 'word-database', englishWord: 'Database', definition: 'A structured set of data.', example: 'MongoDB is a NoSQL database.', category: 'Databases', difficulty: 'Beginner' }
+            ],
+            steps: [
+                { _id: 'default-reading', title: 'Reading', type: 'Reading', xpReward: 30, content: 'Programming is the process of creating instructions that a computer can follow. A program begins with a problem. A developer plans an algorithm, writes code using a programming language, runs the program, and tests the output. Variables store data, loops repeat instructions, and functions organize reusable tasks. When a bug appears, debugging helps find and fix the problem.' },
+                { _id: 'default-practice', title: 'Word Practice', type: 'Practice', xpReward: 30 },
+                { _id: 'default-review', title: 'Review', type: 'Review', xpReward: 30 },
+                { _id: 'default-quiz', title: 'Quiz', type: 'Quiz', xpReward: 50 }
+            ]
+        }]);
     } catch (err) {
         res.status(500).json({ message: 'Server error', error: err.message });
     }
