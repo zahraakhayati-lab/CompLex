@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.complex.data.remote.RegisterRequest
 import com.example.complex.data.remote.RetrofitInstance
+import com.example.complex.data.local.TokenManager
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
@@ -43,8 +44,9 @@ class SignUpViewModel : ViewModel() {
                     )
                 )
 
+                response.token?.let { TokenManager.saveToken(it) }
                 registeredEmail = email.trim().lowercase()
-                registeredUserId = ""
+                registeredUserId = response.user?.id.orEmpty()
                 isRegisterSuccessful = true
 
             } catch (e: HttpException) {
