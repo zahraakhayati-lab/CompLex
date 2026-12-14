@@ -69,10 +69,16 @@ class MainViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 val request = CompleteStepRequest(userId, stepId, xpReward, true)
-                RetrofitInstance.service.completeLearningStep(request)
-                fetchAllData()
+                val response = RetrofitInstance.service.completeLearningStep(request)
+                currentUser = currentUser?.copy(
+                    xp = response.xp,
+                    level = response.level,
+                    lives = response.lives,
+                    completedSteps = response.completedSteps
+                )
             } catch (e: Exception) {
                 Log.e(TAG, "Error in completeStep: ${e.message}", e)
+                errorMessage = "Could not save learning progress: ${e.message}"
             }
         }
     }
