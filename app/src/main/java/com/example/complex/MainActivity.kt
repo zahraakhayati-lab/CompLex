@@ -157,7 +157,10 @@ class MainActivity : ComponentActivity() {
                     val completedCount = currentUser?.completedSteps?.size ?: 0
                     val totalSteps = learningPath.firstOrNull()?.steps?.size ?: 4
                     val progress = if (totalSteps > 0) completedCount.toFloat() / totalSteps else 0f
-                    val currentStep = (completedCount + 1).coerceAtMost(totalSteps)
+                    val pathSteps = learningPath.firstOrNull()?.steps.orEmpty()
+                    val completedIds = currentUser?.completedSteps.orEmpty().toSet()
+                    val nextStepIndex = pathSteps.indexOfFirst { it._id !in completedIds }
+                    val currentStep = (if (nextStepIndex < 0) totalSteps else nextStepIndex + 1).coerceAtMost(totalSteps)
                     LearningPathScreen(
                         currentStep = currentStep, learningSteps = learningSteps, progress = progress, hearts = currentUser?.lives ?: 5, points = currentUser?.xp ?: 0,
                         onDashboardClick = { navController.navigate(Screen.Dashboard.route) },
