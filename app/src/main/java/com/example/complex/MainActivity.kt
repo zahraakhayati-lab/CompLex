@@ -56,20 +56,31 @@ class MainActivity : ComponentActivity() {
 
             val learningSteps = remember(learningPath, currentUser) {
                 val steps = mutableListOf<LearningStep>()
-                if (learningPath.isNotEmpty()) {
-                    learningPath.first().steps.forEachIndexed { index, stepDto ->
-                        val isCompleted = currentUser?.completedSteps?.contains(stepDto._id) == true
-                        val isCurrent = !isCompleted && (currentUser?.completedSteps?.size == index)
-                        steps.add(
-                            LearningStep(
-                                title = stepDto.title,
-                                subtitle = if (isCompleted) "Completed." else if (isCurrent) "In progress." else "Locked.",
-                                xp = "+ ${stepDto.xpReward} XP",
-                                status = if (isCompleted) StepStatus.COMPLETED else if (isCurrent) StepStatus.CURRENT else StepStatus.LOCKED,
-                                icon = when(index) { 0 -> StepIcon.BOOK; 1 -> StepIcon.CHECK; 2 -> StepIcon.REVIEW; else -> StepIcon.STAR }
-                            )
+                val pathSteps = learningPath.firstOrNull()?.steps.orEmpty()
+                val completedIds = currentUser?.completedSteps.orEmpty().toSet()
+                val firstIncompleteIndex = pathSteps.indexOfFirst { it._id !in completedIds }
+                    .let { if (it < 0) pathSteps.size else it }
+
+                pathSteps.forEachIndexed { index, stepDto ->
+                    val isCompleted = stepDto._id in completedIds
+                    val isCurrent = !isCompleted && index == firstIncompleteIndex
+                    steps.add(
+                        LearningStep(
+                            title = stepDto.title,
+                            subtitle = when {
+                                isCompleted -> "Completed."
+                                isCurrent -> "In progress."
+                                else -> "Locked."
+                            },
+                            xp = "+ ${stepDto.xpReward} XP",
+                            status = when {
+                                isCompleted -> StepStatus.COMPLETED
+                                isCurrent -> StepStatus.CURRENT
+                                else -> StepStatus.LOCKED
+                            },
+                            icon = when(index) { 0 -> StepIcon.BOOK; 1 -> StepIcon.CHECK; 2 -> StepIcon.REVIEW; else -> StepIcon.STAR }
                         )
-                    }
+                    )
                 }
                 steps
             }
@@ -160,16 +171,25 @@ class MainActivity : ComponentActivity() {
                         },
                         onStepClick = { step ->
                             val index = learningSteps.indexOf(step)
-                            if ((currentUser?.lives ?: 0) <= 0) showNoHeartsDialog = true
-                            else {
-                                when (index) { 0 -> navController.navigate(Screen.Reading.route); 1 -> navController.navigate(Screen.WordPractice.route); 2 -> navController.navigate(Screen.Review.route); 3 -> navController.navigate(Screen.Quiz.route) }
+                            if (step.status != StepStatus.LOCKED) {
+                                if ((currentUser?.lives ?: 0) <= 0) showNoHeartsDialog = true
+                                else {
+                                    when (index) {
+                                        0 -> navController.navigate(Screen.Reading.route)
+                                        1 -> navController.navigate(Screen.WordPractice.route)
+                                        2 -> navController.navigate(Screen.Review.route)
+                                        3 -> navController.navigate(Screen.Quiz.route)
+                                    }
+                                }
                             }
                         }
                     )
                 }
                 composable(Screen.Reading.route) {
+                    val readingStep = learningPath.firstOrNull()?.steps?.firstOrNull()
                     ReadingScreen(
-                        content = learningPath.firstOrNull()?.steps?.firstOrNull()?.content ?: "Every program starts with a problem...",
+                        title = readingStep?.title ?: "The Programming Process",
+                        content = readingStep?.content?.takeIf { it.isNotBlank() } ?: "Every computer program begins with a problem to solve. Developers plan an algorithm, write code, test the result, and improve the program by fixing bugs.",
                         onClose = { navController.popBackStack() },
                         onDone = { val step = learningPath.firstOrNull()?.steps?.firstOrNull(); mainViewModel.completeStep(step?._id ?: "reading", step?.xpReward ?: 30); navController.popBackStack() },
                         onSpeak = { word -> tts?.speak(word, TextToSpeech.QUEUE_FLUSH, null, null) }
