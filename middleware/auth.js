@@ -1,17 +1,11 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'complex_dev_secret_change_before_production';
+// Keep this fallback in sync with authController.js so existing login tokens
+// remain valid when JWT_SECRET is not provided in the environment.
+const JWT_SECRET = process.env.JWT_SECRET || 'secret_key';
 
 const authMiddleware = (req, res, next) => {
     try {
-        if (!JWT_SECRET) {
-            console.error('JWT_SECRET is not configured');
-
-            return res.status(500).json({
-                message: 'Server authentication is not configured.'
-            });
-        }
-
         const authHeader = req.headers.authorization;
 
         if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -29,15 +23,18 @@ const authMiddleware = (req, res, next) => {
         }
 
         const decoded = jwt.verify(token, JWT_SECRET);
+        const userId = decoded.id || decoded.userId;
 
-        if (!decoded.userId) {
+        if (!userId) {
             return res.status(401).json({
                 message: 'Invalid authentication token.'
             });
         }
 
+        // Expose both names for compatibility with existing controllers.
         req.user = {
-            userId: decoded.userId
+            id: userId,
+            userId: userId
         };
 
         next();
