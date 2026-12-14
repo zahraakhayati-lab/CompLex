@@ -152,7 +152,7 @@ fun WordPracticeScreen(
             confirmButton = {
                 Button(onClick = {
                     showOutOfHeartsDialog = false
-                    onFinishSuccess(0)
+                    onClose()
                 }) {
                     Text("OK")
                 }
