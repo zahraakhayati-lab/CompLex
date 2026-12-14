@@ -56,6 +56,9 @@ fun CompetitionScreen(
     var isLocked by remember { mutableStateOf(false) }
 
     val currentUser = mainViewModel.currentUser
+    val latestScore by rememberUpdatedState(score)
+    val latestAnswered by rememberUpdatedState(answered)
+    var resultSubmitted by remember { mutableStateOf(false) }
     val hearts = currentUser?.lives ?: 5
     val xp = currentUser?.xp ?: 0
 
@@ -68,6 +71,7 @@ fun CompetitionScreen(
             timeLeft = 60
             score = 0
             answered = 0
+            resultSubmitted = false
             isLocked = false
             selectedIdx = null
             currentQuestion = mainViewModel.competitionQuestions.randomOrNull()
@@ -76,8 +80,10 @@ fun CompetitionScreen(
                 delay(1000)
                 timeLeft--
             }
-            if (timeLeft <= 0) {
-                mainViewModel.submitCompetitionResult(score, score * 8)
+            if (timeLeft <= 0 && !resultSubmitted) {
+                resultSubmitted = true
+                val finalScore = latestScore
+                mainViewModel.submitCompetitionResult(finalScore, finalScore * 8)
                 phase = "done"
             }
         }
