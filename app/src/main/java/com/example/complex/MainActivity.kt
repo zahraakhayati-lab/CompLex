@@ -194,7 +194,7 @@ class MainActivity : ComponentActivity() {
                         title = readingStep?.title ?: "The Programming Process",
                         content = readingStep?.content?.takeIf { it.isNotBlank() } ?: "Every computer program begins with a problem to solve. Developers plan an algorithm, write code, test the result, and improve the program by fixing bugs.",
                         onClose = { navController.popBackStack() },
-                        onDone = { val step = learningPath.firstOrNull()?.steps?.firstOrNull(); mainViewModel.completeStep(step?._id ?: "reading", step?.xpReward ?: 30); navController.popBackStack() },
+                        onDone = { val step = learningPath.firstOrNull()?.steps?.firstOrNull(); mainViewModel.completeStep(step?._id ?: "reading", 30); navController.popBackStack() },
                         onSpeak = { word -> tts?.speak(word, TextToSpeech.QUEUE_FLUSH, null, null) }
                     )
                 }
