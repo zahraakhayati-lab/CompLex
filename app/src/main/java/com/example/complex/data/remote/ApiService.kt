@@ -39,6 +39,9 @@ interface ApiService {
 
     @POST("api/competition/submit")
     suspend fun submitCompetitionResult(@Body request: SubmitCompetitionRequest): SubmitCompetitionResponse
+
+    @GET("api/words/home")
+    suspend fun getHomeWord(): LearningWordDto
 }
 
 data class LoginRequest(val email: String, val password: String)
@@ -57,7 +60,8 @@ data class LoginUser(
     val userType: String? = null,
     val interests: List<String> = emptyList(),
     val completedSteps: List<String> = emptyList(),
-    val avatar: String? = null
+    val avatar: String? = null,
+    val bestCompetitionScore: Int = 0
 )
 
 data class UserResponse(val user: LoginUser)
@@ -84,7 +88,8 @@ data class LearningStepDto(
 data class LearningWordDto(
     val _id: String? = null,
     val englishWord: String? = null,
-    val definition: String? = null
+    val definition: String? = null,
+    val example: String? = null
 )
 
 data class CompleteStepRequest(

@@ -54,6 +54,7 @@ const userSchema = new mongoose.Schema({
     loginDays: [{ type: Number, min: 0, max: 6 }],
     completedSteps: [{ type: String }],
     avatar: { type: String, default: '' },
+    bestCompetitionScore: { type: Number, default: 0, min: 0 },
     resetPasswordCode: { type: String, default: null },
     resetPasswordExpires: { type: Date, default: null },
     lastHeartRefillDate: { type: Date, default: null } // ✅ فیلد جدید

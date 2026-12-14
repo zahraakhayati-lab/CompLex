@@ -56,6 +56,9 @@ fun CompetitionScreen(
     var isLocked by remember { mutableStateOf(false) }
 
     val currentUser = mainViewModel.currentUser
+    val latestScore by rememberUpdatedState(score)
+    val latestAnswered by rememberUpdatedState(answered)
+    var resultSubmitted by remember { mutableStateOf(false) }
     val hearts = currentUser?.lives ?: 5
     val xp = currentUser?.xp ?: 0
 
@@ -68,6 +71,7 @@ fun CompetitionScreen(
             timeLeft = 60
             score = 0
             answered = 0
+            resultSubmitted = false
             isLocked = false
             selectedIdx = null
             currentQuestion = mainViewModel.competitionQuestions.randomOrNull()
@@ -76,8 +80,10 @@ fun CompetitionScreen(
                 delay(1000)
                 timeLeft--
             }
-            if (timeLeft <= 0) {
-                mainViewModel.submitCompetitionResult(score, score * 8)
+            if (timeLeft <= 0 && !resultSubmitted) {
+                resultSubmitted = true
+                val finalScore = latestScore
+                mainViewModel.submitCompetitionResult(finalScore, finalScore * 8)
                 phase = "done"
             }
         }
@@ -98,7 +104,10 @@ fun CompetitionScreen(
         "intro" -> CompetitionIntro(
             hearts = hearts,
             xp = xp,
-            onStart = { phase = "play" },
+            isLoading = mainViewModel.isCompetitionLoading,
+            hasQuestions = mainViewModel.competitionQuestions.isNotEmpty(),
+            bestScore = currentUser?.bestCompetitionScore ?: 0,
+            onStart = { if (mainViewModel.competitionQuestions.isNotEmpty()) phase = "play" },
             onBackToHome = onBackToHome
         )
         "play" -> CompetitionPlay(
@@ -130,6 +139,9 @@ fun CompetitionScreen(
 private fun CompetitionIntro(
     hearts: Int,
     xp: Int,
+    isLoading: Boolean,
+    hasQuestions: Boolean,
+    bestScore: Int,
     onStart: () -> Unit,
     onBackToHome: () -> Unit
 ) {
@@ -188,7 +200,7 @@ private fun CompetitionIntro(
                 }
                 Spacer(modifier = Modifier.width(14.dp))
                 Text("Your best score", fontSize = 14.sp, color = TitleColor, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                Text("0", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Blue)
+                Text(bestScore.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Blue)
             }
         }
 
@@ -196,11 +208,16 @@ private fun CompetitionIntro(
 
         Button(
             onClick = onStart,
+            enabled = !isLoading && hasQuestions,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(18.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Blue)
         ) {
-            Text("Start", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            if (isLoading) {
+                CircularProgressIndicator(modifier = Modifier.size(22.dp), color = Color.White, strokeWidth = 2.dp)
+            } else {
+                Text(if (hasQuestions) "Start" else "No questions available", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

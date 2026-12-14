@@ -32,6 +32,7 @@ sealed class Screen(val route: String) {
     object EditName : Screen("edit_name")
     object ChangePassword : Screen("change_password")
     object Competition : Screen("competition")
+    object Dictionary : Screen("dictionary")
 }
 
 class MainActivity : ComponentActivity() {
@@ -55,20 +56,31 @@ class MainActivity : ComponentActivity() {
 
             val learningSteps = remember(learningPath, currentUser) {
                 val steps = mutableListOf<LearningStep>()
-                if (learningPath.isNotEmpty()) {
-                    learningPath.first().steps.forEachIndexed { index, stepDto ->
-                        val isCompleted = currentUser?.completedSteps?.contains(stepDto._id) == true
-                        val isCurrent = !isCompleted && (currentUser?.completedSteps?.size == index)
-                        steps.add(
-                            LearningStep(
-                                title = stepDto.title,
-                                subtitle = if (isCompleted) "Completed." else if (isCurrent) "In progress." else "Locked.",
-                                xp = "+ ${stepDto.xpReward} XP",
-                                status = if (isCompleted) StepStatus.COMPLETED else if (isCurrent) StepStatus.CURRENT else StepStatus.LOCKED,
-                                icon = when(index) { 0 -> StepIcon.BOOK; 1 -> StepIcon.CHECK; 2 -> StepIcon.REVIEW; else -> StepIcon.STAR }
-                            )
+                val pathSteps = learningPath.firstOrNull()?.steps.orEmpty()
+                val completedIds = currentUser?.completedSteps.orEmpty().toSet()
+                val firstIncompleteIndex = pathSteps.indexOfFirst { it._id !in completedIds }
+                    .let { if (it < 0) pathSteps.size else it }
+
+                pathSteps.forEachIndexed { index, stepDto ->
+                    val isCompleted = stepDto._id in completedIds
+                    val isCurrent = !isCompleted && index == firstIncompleteIndex
+                    steps.add(
+                        LearningStep(
+                            title = stepDto.title,
+                            subtitle = when {
+                                isCompleted -> "Completed."
+                                isCurrent -> "In progress."
+                                else -> "Locked."
+                            },
+                            xp = "+ ${stepDto.xpReward} XP",
+                            status = when {
+                                isCompleted -> StepStatus.COMPLETED
+                                isCurrent -> StepStatus.CURRENT
+                                else -> StepStatus.LOCKED
+                            },
+                            icon = when(index) { 0 -> StepIcon.BOOK; 1 -> StepIcon.CHECK; 2 -> StepIcon.REVIEW; else -> StepIcon.STAR }
                         )
-                    }
+                    )
                 }
                 steps
             }
@@ -136,7 +148,7 @@ class MainActivity : ComponentActivity() {
                                 DashboardTab.HOME -> navController.navigate(Screen.Home.route)
                                 DashboardTab.LEARNING -> navController.navigate(Screen.Learning.route)
                                 DashboardTab.COMPETITION -> navController.navigate(Screen.Competition.route)
-                                else -> {}
+                                DashboardTab.DICTIONARY -> navController.navigate(Screen.Dictionary.route)
                             }
                         }
                     )
@@ -145,7 +157,10 @@ class MainActivity : ComponentActivity() {
                     val completedCount = currentUser?.completedSteps?.size ?: 0
                     val totalSteps = learningPath.firstOrNull()?.steps?.size ?: 4
                     val progress = if (totalSteps > 0) completedCount.toFloat() / totalSteps else 0f
-                    val currentStep = (completedCount + 1).coerceAtMost(totalSteps)
+                    val pathSteps = learningPath.firstOrNull()?.steps.orEmpty()
+                    val completedIds = currentUser?.completedSteps.orEmpty().toSet()
+                    val nextStepIndex = pathSteps.indexOfFirst { it._id !in completedIds }
+                    val currentStep = (if (nextStepIndex < 0) totalSteps else nextStepIndex + 1).coerceAtMost(totalSteps)
                     LearningPathScreen(
                         currentStep = currentStep, learningSteps = learningSteps, progress = progress, hearts = currentUser?.lives ?: 5, points = currentUser?.xp ?: 0,
                         onDashboardClick = { navController.navigate(Screen.Dashboard.route) },
@@ -159,18 +174,27 @@ class MainActivity : ComponentActivity() {
                         },
                         onStepClick = { step ->
                             val index = learningSteps.indexOf(step)
-                            if ((currentUser?.lives ?: 0) <= 0) showNoHeartsDialog = true
-                            else {
-                                when (index) { 0 -> navController.navigate(Screen.Reading.route); 1 -> navController.navigate(Screen.WordPractice.route); 2 -> navController.navigate(Screen.Review.route); 3 -> navController.navigate(Screen.Quiz.route) }
+                            if (step.status != StepStatus.LOCKED) {
+                                if ((currentUser?.lives ?: 0) <= 0) showNoHeartsDialog = true
+                                else {
+                                    when (index) {
+                                        0 -> navController.navigate(Screen.Reading.route)
+                                        1 -> navController.navigate(Screen.WordPractice.route)
+                                        2 -> navController.navigate(Screen.Review.route)
+                                        3 -> navController.navigate(Screen.Quiz.route)
+                                    }
+                                }
                             }
                         }
                     )
                 }
                 composable(Screen.Reading.route) {
+                    val readingStep = learningPath.firstOrNull()?.steps?.firstOrNull()
                     ReadingScreen(
-                        content = learningPath.firstOrNull()?.steps?.firstOrNull()?.content ?: "Every program starts with a problem...",
+                        title = readingStep?.title ?: "The Programming Process",
+                        content = readingStep?.content?.takeIf { it.isNotBlank() } ?: "Every computer program begins with a problem to solve. Developers plan an algorithm, write code, test the result, and improve the program by fixing bugs.",
                         onClose = { navController.popBackStack() },
-                        onDone = { val step = learningPath.firstOrNull()?.steps?.firstOrNull(); mainViewModel.completeStep(step?._id ?: "reading", step?.xpReward ?: 30); navController.popBackStack() },
+                        onDone = { val step = learningPath.firstOrNull()?.steps?.firstOrNull(); mainViewModel.completeStep(step?._id ?: "reading", 30); navController.popBackStack() },
                         onSpeak = { word -> tts?.speak(word, TextToSpeech.QUEUE_FLUSH, null, null) }
                     )
                 }
@@ -178,7 +202,7 @@ class MainActivity : ComponentActivity() {
                     WordPracticeScreen(
                         onSpeak = { word -> tts?.speak(word, TextToSpeech.QUEUE_FLUSH, null, null) },
                         onClose = { navController.popBackStack() },
-                        onFinishSuccess = { earnedXp -> if (earnedXp > 0) { val step = learningPath.firstOrNull()?.steps?.getOrNull(1); mainViewModel.completeStep(step?._id ?: "word_practice", earnedXp) }; navController.popBackStack() },
+                        onFinishSuccess = { _ -> val step = learningPath.firstOrNull()?.steps?.getOrNull(1); mainViewModel.completeStep(step?._id ?: "word_practice", step?.xpReward ?: 30); navController.popBackStack() },
                         onHeartLost = { mainViewModel.loseHeart() }
                     )
                 }
@@ -192,15 +216,17 @@ class MainActivity : ComponentActivity() {
                 composable(Screen.Quiz.route) {
                     QuizScreen(
                         onClose = { navController.popBackStack() },
-                        onFinish = { earnedXp -> if (earnedXp > 0) { val step = learningPath.firstOrNull()?.steps?.getOrNull(3); mainViewModel.completeStep(step?._id ?: "quiz", earnedXp) }; navController.popBackStack() },
+                        onFinish = { _ -> val step = learningPath.firstOrNull()?.steps?.getOrNull(3); mainViewModel.completeStep(step?._id ?: "quiz", step?.xpReward ?: 50); navController.popBackStack() },
                         onHeartLost = { mainViewModel.loseHeart() }
                     )
                 }
                 composable(Screen.Dashboard.route) {
-                    val currentAvatarIndex = avatarResIds.indexOfFirst { it.toString() == currentUser?.avatar }.takeIf { it >= 0 }
+                    val savedAvatar = currentUser?.avatar.orEmpty()
+                    val currentAvatarIndex = savedAvatar.substringAfter("avatar_", "").toIntOrNull()?.minus(1)?.takeIf { it in avatarResIds.indices }
+                        ?: avatarResIds.indexOfFirst { it.toString() == savedAvatar }.takeIf { it >= 0 }
                     ProfileDashboardScreen(
                         fullName = currentUser?.name ?: "User", email = currentUser?.email ?: "email@example.com", level = currentUser?.level ?: 1, hearts = currentUser?.lives ?: 5, points = currentUser?.xp ?: 0,
-                        avatarResIds = avatarResIds, selectedAvatar = currentAvatarIndex, onAvatarSelected = { index -> mainViewModel.updateAvatar(avatarResIds[index].toString()) },
+                        avatarResIds = avatarResIds, selectedAvatar = currentAvatarIndex, onAvatarSelected = { index -> mainViewModel.updateAvatar("avatar_${index + 1}") },
                         onBack = { navController.popBackStack() }, onFullNameClick = { navController.navigate(Screen.EditName.route) }, onPasswordClick = { navController.navigate(Screen.ChangePassword.route) }, onLogOut = { navController.navigate(Screen.Logout.route) }
                     )
                 }
@@ -215,6 +241,12 @@ class MainActivity : ComponentActivity() {
                         streakDays = currentUser?.streak ?: 0, totalXp = currentUser?.xp ?: 0, level = currentUser?.level ?: 1,
                         onBack = { navController.popBackStack() }, onStayLoggedIn = { navController.popBackStack() },
                         onLogOut = { TokenManager.clearToken(); mainViewModel.currentUser = null; navController.navigate(Screen.Login.route) { popUpTo(0) { inclusive = true } } }
+                    )
+                }
+                composable(Screen.Dictionary.route) {
+                    DictionaryScreen(
+                        words = learningPath.flatMap { it.words }.distinctBy { it._id ?: it.englishWord.orEmpty() },
+                        onBack = { navController.popBackStack() }
                     )
                 }
                 composable(Screen.Competition.route) {

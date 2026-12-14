@@ -30,6 +30,7 @@ private val BrandBlue = Color(0xFF0099FF)
 
 @Composable
 fun ReadingScreen(
+    title: String = "The Programming Process",
     content: String,
     onClose: () -> Unit,
     onDone: () -> Unit,
@@ -90,7 +91,7 @@ fun ReadingScreen(
                 Text("Reading", color = BrandBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(modifier = Modifier.height(12.dp))
-            Text("The Programming Process", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = TextDark)
+            Text(title, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = TextDark)
             Spacer(modifier = Modifier.height(8.dp))
             Text("Hold a dotted word to hear it.", fontSize = 12.sp, color = Color(0xFF64748B))
             Spacer(modifier = Modifier.height(20.dp))

@@ -39,7 +39,10 @@ exports.login = async (req, res) => {
                 loginDays: user.loginDays || [],
                 xp: user.xp || 0,
                 lives: user.lives || 5,
-                level: user.level || 1
+                level: user.level || 1,
+                completedSteps: user.completedSteps || [],
+                avatar: user.avatar || '',
+                bestCompetitionScore: user.bestCompetitionScore || 0
             }
         });
 
@@ -71,7 +74,27 @@ exports.register = async (req, res) => {
 exports.getMe = async (req, res) => {
     try {
         const user = await User.findById(req.user.id).select('-password');
-        res.json({ user });
+        if (!user) return res.status(404).json({ message: 'User not found' });
+
+        // Return a stable DTO for Android: Kotlin expects "id", while MongoDB stores "_id".
+        res.json({
+            user: {
+                id: user._id.toString(),
+                name: user.name,
+                email: user.email,
+                streak: user.streak || 0,
+                loginDays: user.loginDays || [],
+                xp: user.xp || 0,
+                lives: user.lives ?? 5,
+                level: user.level || 1,
+                englishLevel: user.englishLevel || null,
+                userType: user.userType || null,
+                interests: user.interests || [],
+                completedSteps: user.completedSteps || [],
+                avatar: user.avatar || '',
+                bestCompetitionScore: user.bestCompetitionScore || 0
+            }
+        });
     } catch (error) {
         res.status(500).json({ message: "Server error" });
     }
