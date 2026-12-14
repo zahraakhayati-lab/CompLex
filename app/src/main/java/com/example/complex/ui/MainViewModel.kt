@@ -26,6 +26,8 @@ class MainViewModel : ViewModel() {
         private set
     var competitionQuestions by mutableStateOf<List<CompetitionQuestionDto>>(emptyList())
         private set
+    var isCompetitionLoading by mutableStateOf(false)
+        private set
 
     fun fetchAllData() {
         viewModelScope.launch {
@@ -128,11 +130,17 @@ class MainViewModel : ViewModel() {
 
     fun fetchCompetitionQuestions() {
         viewModelScope.launch {
+            isCompetitionLoading = true
             try {
                 competitionQuestions = RetrofitInstance.service.getCompetitionQuestions()
+                if (competitionQuestions.isEmpty()) {
+                    errorMessage = "No competition questions are available yet."
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Error fetching competition questions: ${e.message}", e)
                 errorMessage = "Could not load competition questions: ${e.message}"
+            } finally {
+                isCompetitionLoading = false
             }
         }
     }
