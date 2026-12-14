@@ -98,7 +98,9 @@ fun CompetitionScreen(
         "intro" -> CompetitionIntro(
             hearts = hearts,
             xp = xp,
-            onStart = { phase = "play" },
+            isLoading = mainViewModel.isCompetitionLoading,
+            hasQuestions = mainViewModel.competitionQuestions.isNotEmpty(),
+            onStart = { if (mainViewModel.competitionQuestions.isNotEmpty()) phase = "play" },
             onBackToHome = onBackToHome
         )
         "play" -> CompetitionPlay(
@@ -130,6 +132,8 @@ fun CompetitionScreen(
 private fun CompetitionIntro(
     hearts: Int,
     xp: Int,
+    isLoading: Boolean,
+    hasQuestions: Boolean,
     onStart: () -> Unit,
     onBackToHome: () -> Unit
 ) {
@@ -196,11 +200,16 @@ private fun CompetitionIntro(
 
         Button(
             onClick = onStart,
+            enabled = !isLoading && hasQuestions,
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(18.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Blue)
         ) {
-            Text("Start", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            if (isLoading) {
+                CircularProgressIndicator(modifier = Modifier.size(22.dp), color = Color.White, strokeWidth = 2.dp)
+            } else {
+                Text(if (hasQuestions) "Start" else "No questions available", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
