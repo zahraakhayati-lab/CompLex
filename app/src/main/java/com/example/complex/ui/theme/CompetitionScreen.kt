@@ -100,6 +100,7 @@ fun CompetitionScreen(
             xp = xp,
             isLoading = mainViewModel.isCompetitionLoading,
             hasQuestions = mainViewModel.competitionQuestions.isNotEmpty(),
+            bestScore = currentUser?.bestCompetitionScore ?: 0,
             onStart = { if (mainViewModel.competitionQuestions.isNotEmpty()) phase = "play" },
             onBackToHome = onBackToHome
         )
@@ -134,6 +135,7 @@ private fun CompetitionIntro(
     xp: Int,
     isLoading: Boolean,
     hasQuestions: Boolean,
+    bestScore: Int,
     onStart: () -> Unit,
     onBackToHome: () -> Unit
 ) {
@@ -192,7 +194,7 @@ private fun CompetitionIntro(
                 }
                 Spacer(modifier = Modifier.width(14.dp))
                 Text("Your best score", fontSize = 14.sp, color = TitleColor, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                Text("0", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Blue)
+                Text(bestScore.toString(), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Blue)
             }
         }
 
