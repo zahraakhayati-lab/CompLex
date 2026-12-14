@@ -202,7 +202,7 @@ class MainActivity : ComponentActivity() {
                     WordPracticeScreen(
                         onSpeak = { word -> tts?.speak(word, TextToSpeech.QUEUE_FLUSH, null, null) },
                         onClose = { navController.popBackStack() },
-                        onFinishSuccess = { earnedXp -> if (earnedXp > 0) { val step = learningPath.firstOrNull()?.steps?.getOrNull(1); mainViewModel.completeStep(step?._id ?: "word_practice", earnedXp) }; navController.popBackStack() },
+                        onFinishSuccess = { _ -> val step = learningPath.firstOrNull()?.steps?.getOrNull(1); mainViewModel.completeStep(step?._id ?: "word_practice", step?.xpReward ?: 30); navController.popBackStack() },
                         onHeartLost = { mainViewModel.loseHeart() }
                     )
                 }
@@ -216,7 +216,7 @@ class MainActivity : ComponentActivity() {
                 composable(Screen.Quiz.route) {
                     QuizScreen(
                         onClose = { navController.popBackStack() },
-                        onFinish = { earnedXp -> if (earnedXp > 0) { val step = learningPath.firstOrNull()?.steps?.getOrNull(3); mainViewModel.completeStep(step?._id ?: "quiz", earnedXp) }; navController.popBackStack() },
+                        onFinish = { _ -> val step = learningPath.firstOrNull()?.steps?.getOrNull(3); mainViewModel.completeStep(step?._id ?: "quiz", step?.xpReward ?: 50); navController.popBackStack() },
                         onHeartLost = { mainViewModel.loseHeart() }
                     )
                 }
