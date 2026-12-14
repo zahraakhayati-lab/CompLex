@@ -32,6 +32,7 @@ sealed class Screen(val route: String) {
     object EditName : Screen("edit_name")
     object ChangePassword : Screen("change_password")
     object Competition : Screen("competition")
+    object Dictionary : Screen("dictionary")
 }
 
 class MainActivity : ComponentActivity() {
@@ -136,7 +137,7 @@ class MainActivity : ComponentActivity() {
                                 DashboardTab.HOME -> navController.navigate(Screen.Home.route)
                                 DashboardTab.LEARNING -> navController.navigate(Screen.Learning.route)
                                 DashboardTab.COMPETITION -> navController.navigate(Screen.Competition.route)
-                                else -> {}
+                                DashboardTab.DICTIONARY -> navController.navigate(Screen.Dictionary.route)
                             }
                         }
                     )
@@ -217,6 +218,12 @@ class MainActivity : ComponentActivity() {
                         streakDays = currentUser?.streak ?: 0, totalXp = currentUser?.xp ?: 0, level = currentUser?.level ?: 1,
                         onBack = { navController.popBackStack() }, onStayLoggedIn = { navController.popBackStack() },
                         onLogOut = { TokenManager.clearToken(); mainViewModel.currentUser = null; navController.navigate(Screen.Login.route) { popUpTo(0) { inclusive = true } } }
+                    )
+                }
+                composable(Screen.Dictionary.route) {
+                    DictionaryScreen(
+                        words = learningPath.flatMap { it.words }.distinctBy { it._id ?: it.englishWord.orEmpty() },
+                        onBack = { navController.popBackStack() }
                     )
                 }
                 composable(Screen.Competition.route) {
