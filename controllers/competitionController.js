@@ -17,7 +17,8 @@ exports.getCompetitionQuestions = async (req, res) => {
         const questions = await CompetitionQuestion.aggregate([{ $sample: { size: 10 } }]);
         return res.status(200).json(questions.length ? questions : fallbackQuestions);
     } catch (err) {
-        res.status(500).json({ message: 'خطا در سرور', error: err.message });
+        console.error('Competition questions fallback:', err.message);
+        return res.status(200).json(fallbackQuestions);
     }
 };
 
