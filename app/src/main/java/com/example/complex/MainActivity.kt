@@ -197,10 +197,12 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 composable(Screen.Dashboard.route) {
-                    val currentAvatarIndex = avatarResIds.indexOfFirst { it.toString() == currentUser?.avatar }.takeIf { it >= 0 }
+                    val savedAvatar = currentUser?.avatar.orEmpty()
+                    val currentAvatarIndex = savedAvatar.substringAfter("avatar_", "").toIntOrNull()?.minus(1)?.takeIf { it in avatarResIds.indices }
+                        ?: avatarResIds.indexOfFirst { it.toString() == savedAvatar }.takeIf { it >= 0 }
                     ProfileDashboardScreen(
                         fullName = currentUser?.name ?: "User", email = currentUser?.email ?: "email@example.com", level = currentUser?.level ?: 1, hearts = currentUser?.lives ?: 5, points = currentUser?.xp ?: 0,
-                        avatarResIds = avatarResIds, selectedAvatar = currentAvatarIndex, onAvatarSelected = { index -> mainViewModel.updateAvatar(avatarResIds[index].toString()) },
+                        avatarResIds = avatarResIds, selectedAvatar = currentAvatarIndex, onAvatarSelected = { index -> mainViewModel.updateAvatar("avatar_${index + 1}") },
                         onBack = { navController.popBackStack() }, onFullNameClick = { navController.navigate(Screen.EditName.route) }, onPasswordClick = { navController.navigate(Screen.ChangePassword.route) }, onLogOut = { navController.navigate(Screen.Logout.route) }
                     )
                 }
