@@ -30,24 +30,32 @@ class MainViewModel : ViewModel() {
     fun fetchAllData() {
         viewModelScope.launch {
             isLoading = true
+            errorMessage = null
             try {
-                val userResponse = RetrofitInstance.service.getMe()
-                currentUser = userResponse.user
-
-                val pathResponse = RetrofitInstance.service.getLearningPath()
-                learningPath = pathResponse
-
-                if (pathResponse.isNotEmpty()) {
-                    val firstPath = pathResponse.first()
-                    if (firstPath.words.isNotEmpty()) {
-                        dailyWord = firstPath.words.random()
-                    }
-                    val completedCount = currentUser?.completedSteps?.size ?: 0
-                    recentReading = firstPath.steps.getOrNull(completedCount) ?: firstPath.steps.firstOrNull()
-                }
+                currentUser = RetrofitInstance.service.getMe().user
             } catch (e: Exception) {
-                Log.e(TAG, "Error in fetchAllData: ${e.message}")
-                errorMessage = "Failed to load data: ${e.message}"
+                Log.e(TAG, "Error loading user: ${e.message}", e)
+                errorMessage = "Failed to load profile: ${e.message}"
+            }
+
+            try {
+                learningPath = RetrofitInstance.service.getLearningPath()
+                val firstPath = learningPath.firstOrNull()
+                dailyWord = firstPath?.words?.randomOrNull()
+                if (dailyWord == null) {
+                    dailyWord = try {
+                        RetrofitInstance.service.getHomeWord()
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error loading daily word: ${e.message}", e)
+                        null
+                    }
+                }
+                val completed = currentUser?.completedSteps.orEmpty()
+                recentReading = firstPath?.steps?.firstOrNull { it._id !in completed }
+                    ?: firstPath?.steps?.lastOrNull()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error loading learning path: ${e.message}", e)
+                if (errorMessage == null) errorMessage = "Failed to load learning content: ${e.message}"
             } finally {
                 isLoading = false
             }
@@ -62,7 +70,7 @@ class MainViewModel : ViewModel() {
                 RetrofitInstance.service.completeLearningStep(request)
                 fetchAllData()
             } catch (e: Exception) {
-                Log.e(TAG, "Error in completeStep: ${e.message}")
+                Log.e(TAG, "Error in completeStep: ${e.message}", e)
             }
         }
     }
@@ -75,46 +83,45 @@ class MainViewModel : ViewModel() {
                 RetrofitInstance.service.loseHeart(request)
                 fetchAllData()
             } catch (e: Exception) {
-                Log.e(TAG, "Error in loseHeart: ${e.message}")
+                Log.e(TAG, "Error in loseHeart: ${e.message}", e)
             }
         }
     }
 
     fun updateAvatar(avatarString: String) {
-        val userId = currentUser?.id ?: return
         viewModelScope.launch {
             try {
-                val request = UpdateAvatarRequest(userId, avatarString)
-                val response = RetrofitInstance.service.updateAvatar(request)
-                currentUser = currentUser?.copy(avatar = response.user.avatar)
+                val response = RetrofitInstance.service.updateAvatar(UpdateAvatarRequest(currentUser?.id.orEmpty(), avatarString))
+                currentUser = response.user
             } catch (e: Exception) {
-                Log.e(TAG, "Error updating avatar: ${e.message}")
+                Log.e(TAG, "Error updating avatar: ${e.message}", e)
+                errorMessage = "Could not update avatar: ${e.message}"
             }
         }
     }
 
     fun updateName(newName: String) {
-        val userId = currentUser?.id ?: return
         viewModelScope.launch {
             try {
-                val request = UpdateNameRequest(userId, newName)
-                val response = RetrofitInstance.service.updateName(request)
-                currentUser = currentUser?.copy(name = response.user.name)
+                val response = RetrofitInstance.service.updateName(UpdateNameRequest(currentUser?.id.orEmpty(), newName))
+                currentUser = response.user
             } catch (e: Exception) {
-                Log.e(TAG, "Error updating name: ${e.message}")
+                Log.e(TAG, "Error updating name: ${e.message}", e)
+                errorMessage = "Could not update name: ${e.message}"
             }
         }
     }
 
     fun updateProfile(userType: String? = null, englishLevel: String? = null, interests: List<String>? = null) {
-        val userId = currentUser?.id ?: return
         viewModelScope.launch {
             try {
-                val request = UpdateProfileRequest(userId, userType, englishLevel, interests)
-                RetrofitInstance.service.updateProfile(request)
-                fetchAllData()
+                val response = RetrofitInstance.service.updateProfile(
+                    UpdateProfileRequest(currentUser?.id.orEmpty(), userType, englishLevel, interests)
+                )
+                currentUser = response.user
             } catch (e: Exception) {
-                Log.e(TAG, "Error updating profile: ${e.message}")
+                Log.e(TAG, "Error updating profile: ${e.message}", e)
+                errorMessage = "Could not update profile: ${e.message}"
             }
         }
     }
@@ -124,7 +131,8 @@ class MainViewModel : ViewModel() {
             try {
                 competitionQuestions = RetrofitInstance.service.getCompetitionQuestions()
             } catch (e: Exception) {
-                Log.e(TAG, "Error fetching competition questions: ${e.message}")
+                Log.e(TAG, "Error fetching competition questions: ${e.message}", e)
+                errorMessage = "Could not load competition questions: ${e.message}"
             }
         }
     }
@@ -133,11 +141,11 @@ class MainViewModel : ViewModel() {
         val userId = currentUser?.id ?: return
         viewModelScope.launch {
             try {
-                val request = SubmitCompetitionRequest(userId, score, xpEarned)
-                RetrofitInstance.service.submitCompetitionResult(request)
+                RetrofitInstance.service.submitCompetitionResult(SubmitCompetitionRequest(userId, score, xpEarned))
                 fetchAllData()
             } catch (e: Exception) {
-                Log.e(TAG, "Error submitting result: ${e.message}")
+                Log.e(TAG, "Error submitting result: ${e.message}", e)
+                errorMessage = "Could not submit competition result: ${e.message}"
             }
         }
     }
