@@ -65,9 +65,15 @@ class MainViewModel : ViewModel() {
     }
 
     fun completeStep(stepId: String, xpReward: Int) {
-        val userId = currentUser?.id ?: return
+        val userId = currentUser?.id
+        if (userId.isNullOrBlank()) {
+            errorMessage = "Your profile is not loaded. Please sign in again."
+            Log.e(TAG, "Cannot award learning XP: current user id is missing")
+            return
+        }
         viewModelScope.launch {
             try {
+                Log.d(TAG, "Completing step=$stepId reward=$xpReward user=$userId")
                 val request = CompleteStepRequest(userId, stepId, xpReward, true)
                 val response = RetrofitInstance.service.completeLearningStep(request)
                 currentUser = currentUser?.copy(
@@ -76,6 +82,7 @@ class MainViewModel : ViewModel() {
                     lives = response.lives,
                     completedSteps = response.completedSteps
                 )
+                Log.d(TAG, "Learning XP saved. Server total XP=${response.xp}")
             } catch (e: Exception) {
                 Log.e(TAG, "Error in completeStep: ${e.message}", e)
                 errorMessage = "Could not save learning progress: ${e.message}"
@@ -152,9 +159,15 @@ class MainViewModel : ViewModel() {
     }
 
     fun submitCompetitionResult(score: Int, xpEarned: Int) {
-        val userId = currentUser?.id ?: return
+        val userId = currentUser?.id
+        if (userId.isNullOrBlank()) {
+            errorMessage = "Your profile is not loaded. Please sign in again."
+            Log.e(TAG, "Cannot award competition XP: current user id is missing")
+            return
+        }
         viewModelScope.launch {
             try {
+                Log.d(TAG, "Submitting competition score=$score xp=$xpEarned user=$userId")
                 val response = RetrofitInstance.service.submitCompetitionResult(
                     SubmitCompetitionRequest(userId, score, xpEarned)
                 )
@@ -163,6 +176,7 @@ class MainViewModel : ViewModel() {
                     level = response.level,
                     bestCompetitionScore = response.bestScore
                 )
+                Log.d(TAG, "Competition XP saved. Server total XP=${response.totalXp}")
             } catch (e: Exception) {
                 Log.e(TAG, "Error submitting result: ${e.message}", e)
                 errorMessage = "Could not submit competition result: ${e.message}"
