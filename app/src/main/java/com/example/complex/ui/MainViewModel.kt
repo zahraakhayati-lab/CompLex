@@ -155,8 +155,14 @@ class MainViewModel : ViewModel() {
         val userId = currentUser?.id ?: return
         viewModelScope.launch {
             try {
-                RetrofitInstance.service.submitCompetitionResult(SubmitCompetitionRequest(userId, score, xpEarned))
-                fetchAllData()
+                val response = RetrofitInstance.service.submitCompetitionResult(
+                    SubmitCompetitionRequest(userId, score, xpEarned)
+                )
+                currentUser = currentUser?.copy(
+                    xp = response.totalXp,
+                    level = response.level,
+                    bestCompetitionScore = response.bestScore
+                )
             } catch (e: Exception) {
                 Log.e(TAG, "Error submitting result: ${e.message}", e)
                 errorMessage = "Could not submit competition result: ${e.message}"
