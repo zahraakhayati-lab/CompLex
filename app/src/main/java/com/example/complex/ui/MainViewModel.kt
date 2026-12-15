@@ -24,6 +24,8 @@ class MainViewModel : ViewModel() {
         private set
     var recentReading by mutableStateOf<LearningStepDto?>(null)
         private set
+    var competitionQuestions by mutableStateOf<List<CompetitionQuestionDto>>(emptyList())
+        private set
 
     fun fetchAllData() {
         viewModelScope.launch {
@@ -31,25 +33,14 @@ class MainViewModel : ViewModel() {
             try {
                 val userResponse = RetrofitInstance.service.getMe()
                 currentUser = userResponse.user
-                Log.d(TAG, "getMe Response: XP=${currentUser?.xp}, Lives=${currentUser?.lives}, Avatar=${currentUser?.avatar}")
 
                 val pathResponse = RetrofitInstance.service.getLearningPath()
                 learningPath = pathResponse
 
                 if (pathResponse.isNotEmpty()) {
                     val firstPath = pathResponse.first()
-                    // ✅ اگر کلمه‌ای وجود داشت، رندوم انتخاب کن
                     if (firstPath.words.isNotEmpty()) {
                         dailyWord = firstPath.words.random()
-                        Log.d(TAG, "Daily Word loaded: ${dailyWord?.englishWord}")
-                    } else {
-                        // ✅ اگر دیتابیس خالی بود، یک کلمه پیش‌فرض بده تا UI خالی نماند
-                        Log.e(TAG, "No words found in the first learning path! Using fallback.")
-                        dailyWord = LearningWordDto(
-                            _id = "fallback",
-                            englishWord = "Algorithm",
-                            definition = "A process or set of rules to be followed in calculations."
-                        )
                     }
                     val completedCount = currentUser?.completedSteps?.size ?: 0
                     recentReading = firstPath.steps.getOrNull(completedCount) ?: firstPath.steps.firstOrNull()
@@ -96,7 +87,6 @@ class MainViewModel : ViewModel() {
                 val request = UpdateAvatarRequest(userId, avatarString)
                 val response = RetrofitInstance.service.updateAvatar(request)
                 currentUser = currentUser?.copy(avatar = response.user.avatar)
-                Log.d(TAG, "Avatar updated successfully to: ${response.user.avatar}")
             } catch (e: Exception) {
                 Log.e(TAG, "Error updating avatar: ${e.message}")
             }
@@ -110,7 +100,6 @@ class MainViewModel : ViewModel() {
                 val request = UpdateNameRequest(userId, newName)
                 val response = RetrofitInstance.service.updateName(request)
                 currentUser = currentUser?.copy(name = response.user.name)
-                Log.d(TAG, "Name updated successfully to: ${response.user.name}")
             } catch (e: Exception) {
                 Log.e(TAG, "Error updating name: ${e.message}")
             }
@@ -126,6 +115,29 @@ class MainViewModel : ViewModel() {
                 fetchAllData()
             } catch (e: Exception) {
                 Log.e(TAG, "Error updating profile: ${e.message}")
+            }
+        }
+    }
+
+    fun fetchCompetitionQuestions() {
+        viewModelScope.launch {
+            try {
+                competitionQuestions = RetrofitInstance.service.getCompetitionQuestions()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error fetching competition questions: ${e.message}")
+            }
+        }
+    }
+
+    fun submitCompetitionResult(score: Int, xpEarned: Int) {
+        val userId = currentUser?.id ?: return
+        viewModelScope.launch {
+            try {
+                val request = SubmitCompetitionRequest(userId, score, xpEarned)
+                RetrofitInstance.service.submitCompetitionResult(request)
+                fetchAllData()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error submitting result: ${e.message}")
             }
         }
     }

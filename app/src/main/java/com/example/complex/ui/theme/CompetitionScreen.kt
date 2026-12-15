@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.complex.data.remote.CompetitionQuestionDto
 import kotlinx.coroutines.delay
 
 private val BgColor = Color(0xFFF3FAFF)
@@ -38,33 +39,29 @@ private val Green = Color(0xFF1FA463)
 private val GreenBg = Color(0xFFE6F7EE)
 private val Red = Color(0xFFE5484D)
 private val RedBg = Color(0xFFFDECEC)
-private val GrayText = Color(0xFF6F8498)
 private val GrayTile = Color(0xFFF0F4F8)
-
-data class CompQuestion(val q: String, val o: List<String>, val a: Int)
-
-val COMP_BANK = listOf(
-    CompQuestion("Which word means \"Repeats a task\"?", listOf("bug", "loop", "input", "compiler"), 1),
-    CompQuestion("Which word means \"A mistake in the code\"?", listOf("function", "variable", "bug", "loop"), 2),
-    CompQuestion("Which word means \"Stores a value\"?", listOf("variable", "compiler", "input", "algorithm"), 0),
-    CompQuestion("Which word means \"A reusable block of code\"?", listOf("loop", "input", "bug", "function"), 3),
-    CompQuestion("Which word means \"Translates code for the computer\"?", listOf("compiler", "loop", "variable", "function"), 0),
-    CompQuestion("Which word means \"Data going into a program\"?", listOf("bug", "input", "loop", "compiler"), 1),
-    CompQuestion("What is \"A list of steps that solves a problem\"?", listOf("variable", "algorithm", "loop", "bug"), 1),
-    CompQuestion("Finding and fixing mistakes is called…", listOf("compiling", "debugging", "looping", "planning"), 1)
-)
+private val Gold = Color(0xFFFFA000)
 
 @Composable
 fun CompetitionScreen(
+    mainViewModel: MainViewModel,
     onBackToHome: () -> Unit
 ) {
     var phase by remember { mutableStateOf("intro") }
     var timeLeft by remember { mutableIntStateOf(60) }
     var score by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
-    var currentQuestion by remember { mutableStateOf<CompQuestion?>(null) }
+    var currentQuestion by remember { mutableStateOf<CompetitionQuestionDto?>(null) }
     var selectedIdx by remember { mutableStateOf<Int?>(null) }
     var isLocked by remember { mutableStateOf(false) }
+
+    val currentUser = mainViewModel.currentUser
+    val hearts = currentUser?.lives ?: 5
+    val xp = currentUser?.xp ?: 0
+
+    LaunchedEffect(Unit) {
+        mainViewModel.fetchCompetitionQuestions()
+    }
 
     LaunchedEffect(phase) {
         if (phase == "play") {
@@ -73,13 +70,16 @@ fun CompetitionScreen(
             answered = 0
             isLocked = false
             selectedIdx = null
-            currentQuestion = COMP_BANK.random()
+            currentQuestion = mainViewModel.competitionQuestions.randomOrNull()
 
             while (timeLeft > 0 && phase == "play") {
                 delay(1000)
                 timeLeft--
             }
-            if (timeLeft <= 0) phase = "done"
+            if (timeLeft <= 0) {
+                mainViewModel.submitCompetitionResult(score, score * 8)
+                phase = "done"
+            }
         }
     }
 
@@ -89,13 +89,18 @@ fun CompetitionScreen(
             if (phase == "play") {
                 selectedIdx = null
                 isLocked = false
-                currentQuestion = COMP_BANK.random()
+                currentQuestion = mainViewModel.competitionQuestions.randomOrNull()
             }
         }
     }
 
     when (phase) {
-        "intro" -> CompetitionIntro(onStart = { phase = "play" }, onBackToHome = onBackToHome)
+        "intro" -> CompetitionIntro(
+            hearts = hearts,
+            xp = xp,
+            onStart = { phase = "play" },
+            onBackToHome = onBackToHome
+        )
         "play" -> CompetitionPlay(
             timeLeft = timeLeft,
             score = score,
@@ -108,7 +113,7 @@ fun CompetitionScreen(
                 selectedIdx = idx
                 isLocked = true
                 answered++
-                if (idx == currentQuestion?.a) score++
+                if (currentQuestion?.options?.getOrNull(idx) == currentQuestion?.correctAnswer) score++
             },
             onQuit = { phase = "intro" }
         )
@@ -122,18 +127,22 @@ fun CompetitionScreen(
 }
 
 @Composable
-private fun CompetitionIntro(onStart: () -> Unit, onBackToHome: () -> Unit) {
+private fun CompetitionIntro(
+    hearts: Int,
+    xp: Int,
+    onStart: () -> Unit,
+    onBackToHome: () -> Unit
+) {
     Column(
         modifier = Modifier.fillMaxSize().background(BgColor).statusBarsPadding().padding(22.dp)
     ) {
-        // ✅ هدر با دکمه ضربدر
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBackToHome) {
                 Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray, modifier = Modifier.size(28.dp))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill("5", Icons.Default.Favorite, Color.Red)
-                Pill("1240", Icons.Default.Bolt, Purple)
+                Pill(hearts.toString(), Icons.Default.Favorite, Color.Red)
+                Pill(xp.toString(), Icons.Default.Bolt, Gold)
             }
         }
 
@@ -141,7 +150,6 @@ private fun CompetitionIntro(onStart: () -> Unit, onBackToHome: () -> Unit) {
         Text("Competition", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.Black)
         Spacer(Modifier.height(16.dp))
 
-        // Hero Card
         Surface(shape = RoundedCornerShape(22.dp), color = Blue, shadowElevation = 8.dp) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -167,10 +175,9 @@ private fun CompetitionIntro(onStart: () -> Unit, onBackToHome: () -> Unit) {
 
         Spacer(Modifier.height(24.dp))
 
-        // Rules (وسط‌چین)
         RuleRow(Icons.Default.Check, "Each correct answer adds 1 to your score", Blue, BlueTile)
         Spacer(modifier = Modifier.height(12.dp))
-        RuleRow(Icons.Default.Bolt, "Every point is worth 8 XP, up to 80 XP per round", Purple, PurpleTile)
+        RuleRow(Icons.Default.Bolt, "Every point is worth 8 XP, up to 80 XP per round", Gold, PurpleTile)
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -236,7 +243,7 @@ private fun CompetitionPlay(
     timeLeft: Int,
     score: Int,
     answered: Int,
-    question: CompQuestion?,
+    question: CompetitionQuestionDto?,
     selectedIdx: Int?,
     isLocked: Boolean,
     onAnswer: (Int) -> Unit,
@@ -268,12 +275,12 @@ private fun CompetitionPlay(
             Text("Question ${answered + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Blue)
             Spacer(Modifier.height(8.dp))
             Surface(shape = RoundedCornerShape(20.dp), color = Color.White, border = BorderStroke(1.dp, BlueBorder)) {
-                Text(q.q, modifier = Modifier.padding(20.dp), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
+                Text(q.question, modifier = Modifier.padding(20.dp), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
             }
             Spacer(Modifier.height(20.dp))
-            q.o.forEachIndexed { idx, option ->
-                val isCorrect = isLocked && idx == q.a
-                val isWrong = isLocked && idx == selectedIdx && idx != q.a
+            q.options.forEachIndexed { idx, option ->
+                val isCorrect = isLocked && option == q.correctAnswer
+                val isWrong = isLocked && idx == selectedIdx && option != q.correctAnswer
                 val bgColor = when {
                     isCorrect -> GreenBg
                     isWrong -> RedBg
@@ -314,7 +321,7 @@ private fun StatCard(
     Surface(shape = RoundedCornerShape(16.dp), color = Color.White, border = BorderStroke(1.dp, BlueBorder), modifier = modifier) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(tileColor), contentAlignment = Alignment.Center) {
-                Icon(icon, null, tint = Blue, modifier = Modifier.size(18.dp))
+                Icon(icon, null, tint = if (label == "XP") Gold else Blue, modifier = Modifier.size(18.dp))
             }
             Spacer(modifier = Modifier.width(10.dp))
             Column {
@@ -346,7 +353,7 @@ private fun CompetitionResult(score: Int, answered: Int, onPlayAgain: () -> Unit
         Button(onClick = onPlayAgain, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(18.dp), colors = ButtonDefaults.buttonColors(containerColor = Blue)) {
             Text("Play again", fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
             Text("Back to Home", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Blue)
         }

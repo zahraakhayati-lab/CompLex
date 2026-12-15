@@ -31,7 +31,7 @@ sealed class Screen(val route: String) {
     object Logout : Screen("logout")
     object EditName : Screen("edit_name")
     object ChangePassword : Screen("change_password")
-    object Competition : Screen("competition") // ✅ مسیر مسابقه
+    object Competition : Screen("competition")
 }
 
 class MainActivity : ComponentActivity() {
@@ -168,6 +168,7 @@ class MainActivity : ComponentActivity() {
                 }
                 composable(Screen.Reading.route) {
                     ReadingScreen(
+                        content = learningPath.firstOrNull()?.steps?.firstOrNull()?.content ?: "Every program starts with a problem...",
                         onClose = { navController.popBackStack() },
                         onDone = { val step = learningPath.firstOrNull()?.steps?.firstOrNull(); mainViewModel.completeStep(step?._id ?: "reading", step?.xpReward ?: 30); navController.popBackStack() },
                         onSpeak = { word -> tts?.speak(word, TextToSpeech.QUEUE_FLUSH, null, null) }
@@ -216,10 +217,9 @@ class MainActivity : ComponentActivity() {
                         onLogOut = { TokenManager.clearToken(); mainViewModel.currentUser = null; navController.navigate(Screen.Login.route) { popUpTo(0) { inclusive = true } } }
                     )
                 }
-
-                // ✅ اتصال صفحه Competition
                 composable(Screen.Competition.route) {
                     CompetitionScreen(
+                        mainViewModel = mainViewModel,
                         onBackToHome = {
                             navController.navigate(Screen.Home.route) {
                                 popUpTo(Screen.Home.route) { inclusive = true }

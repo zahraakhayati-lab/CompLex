@@ -1,5 +1,6 @@
 package com.example.complex.data.remote
 
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -7,7 +8,7 @@ import retrofit2.http.PUT
 
 interface ApiService {
     @POST("api/auth/login")
-    suspend fun login(@Body request: LoginRequest): LoginResponse
+    suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
 
     @POST("api/auth/register")
     suspend fun register(@Body request: RegisterRequest): RegisterResponse
@@ -32,6 +33,12 @@ interface ApiService {
 
     @PUT("api/auth/update-profile")
     suspend fun updateProfile(@Body request: UpdateProfileRequest): UserResponse
+
+    @GET("api/competition/questions")
+    suspend fun getCompetitionQuestions(): List<CompetitionQuestionDto>
+
+    @POST("api/competition/submit")
+    suspend fun submitCompetitionResult(@Body request: SubmitCompetitionRequest): SubmitCompetitionResponse
 }
 
 data class LoginRequest(val email: String, val password: String)
@@ -98,10 +105,30 @@ data class CompleteStepResponse(
 data class LoseHeartRequest(val userId: String)
 data class UpdateAvatarRequest(val userId: String, val avatar: String)
 data class UpdateNameRequest(val userId: String, val name: String)
-
 data class UpdateProfileRequest(
     val userId: String,
     val userType: String? = null,
     val englishLevel: String? = null,
     val interests: List<String>? = null
+)
+
+data class CompetitionQuestionDto(
+    val _id: String,
+    val question: String,
+    val options: List<String>,
+    val correctAnswer: String
+)
+
+data class SubmitCompetitionRequest(
+    val userId: String,
+    val score: Int,
+    val xpEarned: Int
+)
+
+data class SubmitCompetitionResponse(
+    val message: String,
+    val isNewBest: Boolean,
+    val bestScore: Int,
+    val totalXp: Int,
+    val level: Int
 )

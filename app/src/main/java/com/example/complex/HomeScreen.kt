@@ -67,7 +67,6 @@ fun HomeDashboardScreen(
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(DashboardTab.HOME) }
 
-    // ✅ محاسبه روز فعلی هفته (0 = دوشنبه, 6 = یکشنبه)
     val currentDayIndex = remember {
         val cal = Calendar.getInstance()
         when (cal.get(Calendar.DAY_OF_WEEK)) {
@@ -84,48 +83,24 @@ fun HomeDashboardScreen(
 
     Surface(modifier = Modifier.fillMaxSize(), color = PageBg) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(top = 12.dp)
+            modifier = Modifier.fillMaxSize().statusBarsPadding().padding(top = 12.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-            ) {
+            Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 DashboardHeader(hearts = hearts, points = points, onMenuClick = onMenuClick)
             }
 
             Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
+                modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
             ) {
                 Spacer(Modifier.height(24.dp))
                 Text("Your Progress", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
                 Spacer(Modifier.height(20.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    // Level Card
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = Color.White,
-                        border = BorderStroke(1.dp, CardBorder),
-                        modifier = Modifier.weight(1f).height(172.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Surface(shape = RoundedCornerShape(16.dp), color = Color.White, border = BorderStroke(1.dp, CardBorder), modifier = Modifier.weight(1f).height(172.dp)) {
+                        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                             Text("Your Level", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextBlue)
-                            Spacer(Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(12.dp))
                             Box(modifier = Modifier.size(100.dp), contentAlignment = Alignment.Center) {
                                 CircularProgressIndicator(
                                     progress = { levelProgress.coerceIn(0f, 1f) },
@@ -135,28 +110,16 @@ fun HomeDashboardScreen(
                                     strokeWidth = 6.dp,
                                     strokeCap = StrokeCap.Round
                                 )
-                                Text(
-                                    text = level.coerceAtLeast(1).toString(),
-                                    fontSize = 40.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = TextBlue
-                                )
+                                Text(text = level.coerceAtLeast(1).toString(), fontSize = 40.sp, fontWeight = FontWeight.SemiBold, color = TextBlue)
                             }
                         }
                     }
-
-                    // Daily Word Card
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = Color.White,
-                        border = BorderStroke(1.dp, CardBorder),
-                        modifier = Modifier.weight(1f).height(172.dp)
-                    ) {
+                    Surface(shape = RoundedCornerShape(16.dp), color = Color.White, border = BorderStroke(1.dp, CardBorder), modifier = Modifier.weight(1f).height(172.dp)) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(dailyWordTitle, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = TextBlue)
-                            Spacer(Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
                             Text(dailyWordDefinition, fontSize = 11.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium, color = TextBlue)
-                            Spacer(Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
                             Text(dailyWordExample, fontSize = 11.sp, lineHeight = 15.sp, color = NoteGray)
                         }
                     }
@@ -166,31 +129,15 @@ fun HomeDashboardScreen(
                 Text("Streak", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
                 Spacer(Modifier.height(12.dp))
 
-                // Streak Card
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = BrandBlue,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                Surface(shape = RoundedCornerShape(20.dp), color = BrandBlue, shadowElevation = 8.dp, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 22.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier.size(80.dp).clip(RoundedCornerShape(20.dp))
-                                    .background(Color.White.copy(alpha = 0.22f)),
-                                contentAlignment = Alignment.Center
-                            ) {
+                            Box(modifier = Modifier.size(80.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
                                 Icon(Icons.Filled.LocalFireDepartment, null, tint = FlameOrange, modifier = Modifier.size(52.dp))
                             }
                             Spacer(modifier = Modifier.width(24.dp))
                             Row(verticalAlignment = Alignment.Bottom) {
-                                Text(
-                                    text = streakDays.coerceAtLeast(0).toString(),
-                                    fontSize = 64.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = Color.White,
-                                    lineHeight = 70.sp
-                                )
+                                Text(text = streakDays.coerceAtLeast(0).toString(), fontSize = 64.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 70.sp)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text("days", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(bottom = 12.dp))
                             }
@@ -202,8 +149,6 @@ fun HomeDashboardScreen(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(letter, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                                     Spacer(Modifier.height(8.dp))
-
-                                    // ✅ منطق جدید برای نمایش روزها
                                     val state = when {
                                         index < currentDayIndex -> DashboardDayState.DONE
                                         index == currentDayIndex -> DashboardDayState.TODAY
@@ -220,39 +165,21 @@ fun HomeDashboardScreen(
                 Text("Recent Reading", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = TitleColor)
                 Spacer(Modifier.height(12.dp))
 
-                // Recent Reading Card
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = Color.White,
-                    border = BorderStroke(1.dp, CardBorder),
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                Surface(shape = RoundedCornerShape(16.dp), color = Color.White, border = BorderStroke(1.dp, CardBorder), shadowElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp)) {
                         Text(recentTitle, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextBlue)
-                        Spacer(Modifier.height(2.dp))
+                        Spacer(modifier = Modifier.height(2.dp))
                         Text(recentStep, fontSize = 12.sp, color = NoteGray)
                         Spacer(modifier = Modifier.height(16.dp))
-                        Box(
-                            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(TrackGray)
-                        ) {
-                            Box(
-                                modifier = Modifier.fillMaxWidth(recentProgress.coerceIn(0f, 1f)).fillMaxHeight()
-                                    .clip(RoundedCornerShape(50)).background(BrandBlue)
-                            )
+                        Box(modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(TrackGray)) {
+                            Box(modifier = Modifier.fillMaxWidth(recentProgress.coerceIn(0f, 1f)).fillMaxHeight().clip(RoundedCornerShape(50)).background(BrandBlue))
                         }
                     }
                 }
-                Spacer(Modifier.height(25.dp))
+                Spacer(modifier = Modifier.height(25.dp))
             }
 
-            DashboardBottomBar(
-                selectedTab = selectedTab,
-                onTabSelected = {
-                    selectedTab = it
-                    onTabSelected(it)
-                }
-            )
+            DashboardBottomBar(selectedTab = selectedTab, onTabSelected = { selectedTab = it; onTabSelected(it) })
         }
     }
 }
@@ -260,20 +187,12 @@ fun HomeDashboardScreen(
 @Composable
 private fun DayCircle(state: DashboardDayState) {
     when (state) {
-        DashboardDayState.DONE -> Box(
-            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color.White),
-            contentAlignment = Alignment.Center
-        ) {
+        DashboardDayState.DONE -> Box(modifier = Modifier.size(34.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.Check, null, tint = BrandBlue, modifier = Modifier.size(20.dp))
         }
         DashboardDayState.TODAY -> Canvas(modifier = Modifier.size(34.dp)) {
-            drawCircle(
-                color = Color.White,
-                style = Stroke(width = 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f))
-            )
+            drawCircle(color = Color.White, style = Stroke(width = 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f)))
         }
-        DashboardDayState.FUTURE -> Box(
-            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.3f))
-        )
+        DashboardDayState.FUTURE -> Box(modifier = Modifier.size(34.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.3f)))
     }
 }
