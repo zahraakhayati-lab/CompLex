@@ -5,11 +5,11 @@ exports.getCompetitionQuestions = async (req, res) => {
     try {
         const questions = await CompetitionQuestion.aggregate([{ $sample: { size: 10 } }]);
         if (questions.length === 0) {
-            return res.status(404).json({ message: 'سوالی برای مسابقه وجود ندارد' });
+            return res.status(404).json({ message: 'No questions available for competition' });
         }
         res.status(200).json(questions);
     } catch (err) {
-        res.status(500).json({ message: 'خطا در سرور', error: err.message });
+        res.status(500).json({ message: 'Server error', error: err.message });
     }
 };
 
@@ -17,7 +17,7 @@ exports.submitCompetitionResult = async (req, res) => {
     try {
         const { userId, score, xpEarned } = req.body;
         const user = await User.findById(userId);
-        if (!user) return res.status(404).json({ message: 'کاربر پیدا نشد' });
+        if (!user) return res.status(404).json({ message: 'User not found' });
 
         let isNewBest = false;
         if (score > (user.bestCompetitionScore || 0)) {
@@ -33,13 +33,13 @@ exports.submitCompetitionResult = async (req, res) => {
         await user.save();
 
         res.status(200).json({ 
-            message: 'نتیجه مسابقه ثبت شد',
+            message: 'Competition result submitted',
             isNewBest,
             bestScore: user.bestCompetitionScore,
             totalXp: user.xp,
             level: user.level
         });
     } catch (err) {
-        res.status(500).json({ message: 'خطا در سرور', error: err.message });
+        res.status(500).json({ message: 'Server error', error: err.message });
     }
 };
