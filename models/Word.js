@@ -22,6 +22,11 @@ const wordSchema = new mongoose.Schema({
         type: String,
         enum: ['Beginner', 'Intermediate', 'Advanced'],
         default: 'Intermediate'
+    },
+    partOfSpeech: {
+        type: String,
+        enum: ['noun', 'verb', 'adj', 'adv', 'phrase'],
+        default: 'noun'
     }
 }, { timestamps: true });
 
