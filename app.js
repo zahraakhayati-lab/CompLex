@@ -11,6 +11,8 @@ const learningRoutes = require('./routes/learningRoutes');
 // ایمپورت مدل و تابع Seed
 const Word = require('./models/Word');
 const seedDatabase = require('./seed');
+const DictionaryWord = require('./models/DictionaryWord');
+const seedDictionary = require('./seedDictionary');
 
 const app = express();
 
@@ -44,7 +46,7 @@ const startServer = async () => {
         await mongoose.connect(process.env.MONGO_URI);
         console.log('✅ Connected to MongoDB');
 
-        // ۲. چک کردن اینکه دیتابیس خالیه یا نه
+        // ۲. چک کردن اینکه دیتابیس کلمات خالیه یا نه
         const wordCount = await Word.countDocuments();
 
         if (wordCount === 0) {
@@ -54,7 +56,17 @@ const startServer = async () => {
             console.log(`📊 Database already has ${wordCount} words. Skipping seed.`);
         }
 
-        // ۳. استارت زدن سرور
+        // ۳. چک کردن دیتابیس دیکشنری
+        const dictionaryCount = await DictionaryWord.countDocuments();
+
+        if (dictionaryCount === 0) {
+            console.log("⚠️ Dictionary is empty. Running dictionary seed...");
+            await seedDictionary();
+        } else {
+            console.log(`📚 Dictionary already has ${dictionaryCount} words. Skipping seed.`);
+        }
+
+        // ۴. استارت زدن سرور
         app.listen(PORT, '0.0.0.0', (err) => {
             if (err) {
                 console.error("Server startup error:", err);

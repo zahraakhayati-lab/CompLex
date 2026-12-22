@@ -46,7 +46,7 @@ const dictionaryWordSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-dictionaryWordSchema.index({ englishWord: 1 });
+
 dictionaryWordSchema.index({ category: 1 });
 dictionaryWordSchema.index({ difficulty: 1 });
 
