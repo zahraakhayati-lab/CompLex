@@ -18,6 +18,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// میدل‌ور لاگ‌گیری (از نسخه سرور)
+app.use((req, res, next) => {
+    console.log('➡️', req.method, req.url);
+    res.on('finish', () => console.log('✅', res.statusCode, req.url));
+    next();
+});
+
 // روت‌ها
 app.use('/api/auth', authRoutes);
 app.use('/api/words', wordRoutes);
@@ -57,7 +64,7 @@ const startServer = async () => {
 
     } catch (error) {
         console.error("❌ Failed to start server:", error.message);
-        process.exit(1); // اگر خطایی رخ داد، برنامه متوقف شود
+        process.exit(1);
     }
 };
 

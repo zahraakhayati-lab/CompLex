@@ -28,7 +28,6 @@ fun EditNameScreen(
     onBackClick: () -> Unit = {},
     onSaveClick: (String) -> Unit = {}
 ) {
-    // جدا کردن اسم و فامیل فعلی
     val nameParts = currentName.split(" ")
     var firstName by remember { mutableStateOf(nameParts.getOrNull(0) ?: "") }
     var lastName by remember { mutableStateOf(nameParts.getOrNull(1) ?: "") }
@@ -39,7 +38,6 @@ fun EditNameScreen(
             .background(Color.White)
             .padding(horizontal = 24.dp, vertical = 32.dp)
     ) {
-        // دکمه بازگشت
         IconButton(
             onClick = onBackClick,
             modifier = Modifier.size(24.dp)
@@ -130,7 +128,6 @@ fun EditNameScreen(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // دکمه Apply Changes
         Button(
             onClick = {
                 val fullName = if (lastName.isBlank()) firstName else "$firstName $lastName"
