@@ -1,8 +1,10 @@
 package com.example.complex.data.remote
 
 import retrofit2.http.Body
+import retrofit2.http.path
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 
 interface ApiService {
     @POST("api/auth/login")
@@ -11,6 +13,7 @@ interface ApiService {
     @POST("api/auth/register")
     suspend fun register(@Body request: RegisterRequest): RegisterResponse
 
+<<<<<<< Updated upstream
     // اطلاعات کاربر واردشده از MongoDB
     @GET("api/auth/me")
     suspend fun getMe(): UserResponse
@@ -29,6 +32,18 @@ data class LoginRequest(
     val email: String,
     val password: String
 )
+=======
+    // تغییر نام
+    @PUT("api/auth/update-name")
+    suspend fun updateName(@Body request: UpdateNameRequest): NameUpdateResponse
+
+    // تغییر رمز
+    @PUT("api/auth/change-password")
+    suspend fun changePassword(@Body request: ChangePasswordRequest): BasicResponse
+}
+
+data class LoginRequest(val email: String, val password: String)
+>>>>>>> Stashed changes
 
 data class LoginResponse(
     val token: String,
@@ -44,6 +59,7 @@ data class LoginUser(
     val loginDays: List<Int>,
     val xp: Int,
     val lives: Int,
+<<<<<<< Updated upstream
     val level: Int = 1,
     val englishLevel: String? = null,
     val userType: String? = null,
@@ -104,3 +120,17 @@ data class CompleteStepResponse(
     val level: Int,
     val lives: Int
 )
+=======
+    val level: Int // اضافه شد
+)
+
+data class RegisterRequest(val name: String, val email: String, val password: String)
+data class RegisterResponse(val message: String)
+
+// --- مدل‌های جدید ---
+data class UpdateNameRequest(val userId: String, val name: String)
+data class NameUpdateResponse(val message: String, val name: String)
+
+data class ChangePasswordRequest(val userId: String, val currentPassword: String, val newPassword: String)
+data class BasicResponse(val message: String)
+>>>>>>> Stashed changes

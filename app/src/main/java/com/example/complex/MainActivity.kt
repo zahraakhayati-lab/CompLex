@@ -1,6 +1,7 @@
 package com.example.complex
 
 import android.os.Bundle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ import com.example.complex.ui.EnglishLevelScreen
 import com.example.complex.ui.ForgotPasswordScreen
 import com.example.complex.ui.HomeDashboardScreen
 import com.example.complex.ui.DashboardTab
+import com.example.complex.ui.DashboardViewModel
 import com.example.complex.ui.LearningPathScreen
 import com.example.complex.ui.LevelScreen
 import com.example.complex.ui.LoginScreen
@@ -38,6 +40,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val dashboardViewModel: DashbordViewModel = viewModel()
             MaterialTheme { // اگر تم خودتان را دارید (مثلا CompLexTheme) به‌جای آن بگذارید
                 var screen by rememberSaveable { mutableStateOf(Screen.Welcome) }
 
@@ -86,7 +89,10 @@ class MainActivity : ComponentActivity() {
                     // 2) ورود
                     Screen.Login -> LoginScreen(
                         onBack = { screen = Screen.Welcome },
-                        onLoginSuccess = { screen = Screen.Home },
+                        onLoginSuccess = { token, user ->
+                            dashboardViewModel.setUserData(token, user)
+                            screen = screen.Home
+                        },
                         onNavigateToRegister = { screen = Screen.SignUp },
                         onForgotPassword = { screen = Screen.ForgotPassword }
                     )
@@ -169,6 +175,7 @@ class MainActivity : ComponentActivity() {
 
                     // 9) صفحه‌ی اصلی
                     Screen.Home -> HomeDashboardScreen(
+                        viewModel = dashboardViewModel,
                         onMenuClick = {
                             screen = Screen.Profile
                         },
@@ -188,15 +195,12 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                     Screen.Profile -> ProfileDashboardScreen(
-                        // اگر کاربر از Login آمده و هنوز نام/ایمیلی ثبت نشده، نمونه‌ی طرح نمایش داده می‌شود
-                        fullName = "$firstName $lastName".trim().ifBlank { "Lily Woods" },
-                        email = userEmail.ifBlank { "Lily@test.com" },
-                        userLevelTitle = userLevelName?.let { UserLevel.valueOf(it).title },
-                        selectedAvatar = avatarIndex,
-                        avatarResIds = avatarResIds,
-                        onAvatarSelected = { avatarIndex = it },
+                        viewModel = dashboardViewModel, // پاس دادن ViewModel
                         onBack = { screen = Screen.Home },
-                        onLogOut = { screen = Screen.LogoutConfirm }
+                        onLogOut = { screen = Screen.LogoutConfirm },
+                        // این دو تا فعلاً خالی هستند تا بعداً به صفحات تغییر اسم و رمز وصل بشن
+                        onFullNameClick = { /* TODO: برو به صفحه تغییر نام */ },
+                        onPasswordClick = { /* TODO: برو به صفحه تغییر رمز */ }
                     )
 
                     // 11) تأیید خروج

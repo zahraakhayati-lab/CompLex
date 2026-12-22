@@ -1,48 +1,39 @@
-const mongoose = require('mongoose');
-const Word = require('./models/Word');
+const mongoose = require("mongoose");
+const fs = require("fs");
+const path = require("path");
+require("dotenv").config();
 
-const MONGO_URI = 'mongodb+srv://donyagh2580_db_user:Dxnyx20042005@cluster0.jcbb3wa.mongodb.net/CompLexDB?retryWrites=true&w=majority';
+// ایمپورت مدل Word
+const Word = require("./models/Word");
 
-const sampleWords = [
-    {
-        englishWord: "Algorithm",
-        definition: "A process or set of rules to be followed in calculations.",
-        example: "We need a better algorithm to sort this data.",
-        category: "Programming",
-        difficulty: "Intermediate"
-    },
-    {
-        englishWord: "Array",
-        definition: "A data structure consisting of a collection of elements.",
-        example: "The array contains 10 numbers.",
-        category: "Data Structures",
-        difficulty: "Beginner"
-    },
-    {
-        englishWord: "Database",
-        definition: "A structured set of data held in a computer.",
-        example: "MongoDB is a popular NoSQL database.",
-        category: "Databases",
-        difficulty: "Beginner"
-    }
-];
+// خواندن فایل JSON آماده شده (تغییر مهم: wordsReady.json)
+const wordsData = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "wordsReady.json"), "utf-8")
+);
 
-const seedDatabase = async () => {
-    try {
-        await mongoose.connect(MONGO_URI);
-        console.log('✅ We are connected to the database');
+const runManualSeed = async () => {
+  try {
+    // اتصال به دیتابیس
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("✅ اتصال به دیتابیس MongoDB Atlas برقرار شد");
 
-        await Word.deleteMany(); 
-        console.log('🗑️Previous Words are removed');
+    // پاک کردن کلمات قبلی
+    await Word.deleteMany({});
+    console.log("🗑️ کلمات قبلی پاک شدند");
 
-        await Word.insertMany(sampleWords);
-        console.log('🌱 New Words Added');
+    // درج کلمات جدید
+    const insertedWords = await Word.insertMany(wordsData);
+    console.log(`🌱 تعداد ${insertedWords.length} کلمه جدید با موفقیت درج شد`);
 
-        process.exit();
-    } catch (error) {
-        console.error('❌ Error in adding data', error.message);
-        process.exit(1);
-    }
+    // قطع اتصال
+    await mongoose.disconnect();
+    console.log("🔌 اتصال به دیتابیس قطع شد");
+    process.exit(0);
+  } catch (error) {
+    console.error("❌ خطا در پر کردن دیتابیس:", error.message);
+    process.exit(1);
+  }
 };
 
-seedDatabase();
+// اجرای تابع
+runManualSeed();

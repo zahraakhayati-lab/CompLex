@@ -25,6 +25,8 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +39,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.viewmodel.compose.viewModel
+
 
 private val BrandBlue = Color(0xFF0099FF)
 private val TitleColor = Color(0xFF111111)
@@ -48,20 +52,25 @@ private val LogoutRed = Color(0xFFE02020)
 
 @Composable
 fun ProfileDashboardScreen(
-    fullName: String,
-    email: String,
-    level: Int = 3,
-    userLevelTitle: String? = null,
-    hearts: Int = 5,
-    points: Int = 0,
-    selectedAvatar: Int? = null,
-    avatarResIds: List<Int> = emptyList(),
-    onAvatarSelected: (Int) -> Unit = {},
+    viewModel: DashboardViewModel = viewModel(),
     onBack: () -> Unit,
     onFullNameClick: () -> Unit = {},
     onPasswordClick: () -> Unit = {},
     onLogOut: () -> Unit
 ) {
+    val user by viewModel.user.collectAsState()
+    val selectedAvatar by viewModel.selectedAvatar.collectAsState()
+
+    val fullName = user?.name ?: "Loading..."
+    val email = user?.email ?: "Loading..."
+    val level = user?.level ?: 1
+    val hearts = user?.lives ?: 5
+    val points = user?.xp ?: 0
+    val userLevelTitle = "University student" // فعلاً ثابت
+
+    // لیست آواتارها (فعلاً خالی، بعداً عکس‌ها رو اضافه می‌کنیم)
+    val avatarResIds = emptyList<Int>()
+
     var showAvatarPicker by remember { mutableStateOf(false) }
 
     Surface(
@@ -294,7 +303,7 @@ fun ProfileDashboardScreen(
                 showAvatarPicker = false
             },
             onApply = { index ->
-                onAvatarSelected(index)
+                viewModel.setAvatar(index)
                 showAvatarPicker = false
             }
         )
@@ -525,16 +534,4 @@ private fun AccountRow(
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-private fun ProfileDashboardScreenPreview() {
-    MaterialTheme {
-        ProfileDashboardScreen(
-            fullName = "Example User",
-            email = "user@example.com",
-            userLevelTitle = "University student",
-            onBack = {},
-            onLogOut = {}
-        )
-    }
-}
+
