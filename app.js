@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-
+const dictionaryRoutes = require('./routes/dictionaryRoutes');
 // ایمپورت روت‌ها
 const authRoutes = require('./routes/authRoutes');
 const wordRoutes = require('./routes/wordRoutes');
@@ -29,6 +29,7 @@ app.use((req, res, next) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/words', wordRoutes);
 app.use('/api/learning', learningRoutes);
+app.use('/api/dictionary', dictionaryRoutes);
 
 app.get('/', (req, res) => {
     res.status(200).json({ message: "Server and database are ready" });

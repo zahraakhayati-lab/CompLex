@@ -1,0 +1,3947 @@
+[
+  {
+    "englishWord": "Algorithm",
+    "definition": "A step-by-step procedure for solving a problem.",
+    "example": "We need a better algorithm to sort this data.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈælɡəˌrɪðəm/",
+    "synonyms": [
+      "procedure",
+      "method"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Variable",
+    "definition": "A named storage location that holds a value.",
+    "example": "The variable holds the user's age.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈveriəbəl/",
+    "synonyms": [
+      "placeholder"
+    ],
+    "antonyms": [
+      "constant"
+    ]
+  },
+  {
+    "englishWord": "Function",
+    "definition": "A reusable block of code that performs a specific task.",
+    "example": "This function calculates the sum.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfʌŋkʃən/",
+    "synonyms": [
+      "method",
+      "routine"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Loop",
+    "definition": "A structure that repeats instructions until a condition is met.",
+    "example": "The loop runs ten times.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/luːp/",
+    "synonyms": [
+      "iteration"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Conditional",
+    "definition": "A statement that executes code only if a condition is true.",
+    "example": "Use a conditional to check the user's input.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "adj",
+    "pronunciation": "/kənˈdɪʃənəl/",
+    "synonyms": [
+      "branching"
+    ],
+    "antonyms": [
+      "unconditional"
+    ]
+  },
+  {
+    "englishWord": "Recursion",
+    "definition": "A technique where a function calls itself.",
+    "example": "Factorial is a classic recursion example.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rɪˈkɜːrʒən/",
+    "synonyms": [
+      "self-reference"
+    ],
+    "antonyms": [
+      "iteration"
+    ]
+  },
+  {
+    "englishWord": "Iteration",
+    "definition": "Repeating a process or block of code.",
+    "example": "Each iteration processes one item.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌɪtəˈreɪʃən/",
+    "synonyms": [
+      "repetition",
+      "loop"
+    ],
+    "antonyms": [
+      "recursion"
+    ]
+  },
+  {
+    "englishWord": "Syntax",
+    "definition": "The rules that define how code must be written.",
+    "example": "This line has a syntax error.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsɪntæks/",
+    "synonyms": [
+      "grammar"
+    ],
+    "antonyms": [
+      "semantics"
+    ]
+  },
+  {
+    "englishWord": "Semantics",
+    "definition": "The meaning of code, as opposed to its syntax.",
+    "example": "The syntax is valid but the semantics are wrong.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/sɪˈmæntɪks/",
+    "synonyms": [
+      "meaning"
+    ],
+    "antonyms": [
+      "syntax"
+    ]
+  },
+  {
+    "englishWord": "Compiler",
+    "definition": "A program that converts source code into machine code.",
+    "example": "The C++ compiler found an error.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəmˈpaɪlər/",
+    "synonyms": [
+      "translator"
+    ],
+    "antonyms": [
+      "interpreter"
+    ]
+  },
+  {
+    "englishWord": "Interpreter",
+    "definition": "A program that executes code line by line without compiling.",
+    "example": "Python uses an interpreter.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪnˈtɜːrprɪtər/",
+    "synonyms": [
+      "executor"
+    ],
+    "antonyms": [
+      "compiler"
+    ]
+  },
+  {
+    "englishWord": "Debugging",
+    "definition": "The process of finding and fixing bugs.",
+    "example": "Debugging took two hours.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/diːˈbʌɡɪŋ/",
+    "synonyms": [
+      "troubleshooting"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Bug",
+    "definition": "An error or defect in a program.",
+    "example": "We found a bug in the login code.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/bʌɡ/",
+    "synonyms": [
+      "defect",
+      "error"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Exception",
+    "definition": "An event that disrupts normal program execution.",
+    "example": "The code throws an exception on invalid input.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪkˈsepʃən/",
+    "synonyms": [
+      "error"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Object",
+    "definition": "An instance of a class containing data and behavior.",
+    "example": "Create an object from the User class.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɒbdʒɪkt/",
+    "synonyms": [
+      "instance"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Class",
+    "definition": "A blueprint for creating objects.",
+    "example": "The class defines three properties.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/klæs/",
+    "synonyms": [
+      "template"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Inheritance",
+    "definition": "A mechanism where a class acquires properties of another class.",
+    "example": "Inheritance reduces code duplication.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪnˈherɪtəns/",
+    "synonyms": [
+      "extension"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Polymorphism",
+    "definition": "The ability of objects to take multiple forms.",
+    "example": "Polymorphism lets one interface represent many types.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌpɒliˈmɔːrfɪzəm/",
+    "synonyms": [
+      "flexibility"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Encapsulation",
+    "definition": "Bundling data and methods and restricting direct access.",
+    "example": "Encapsulation hides internal state.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪnˌkæpsjʊˈleɪʃən/",
+    "synonyms": [
+      "information hiding"
+    ],
+    "antonyms": [
+      "exposure"
+    ]
+  },
+  {
+    "englishWord": "Abstraction",
+    "definition": "Hiding complex details and exposing only essential features.",
+    "example": "Abstraction simplifies the API.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/æbˈstrækʃən/",
+    "synonyms": [
+      "simplification"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Interface",
+    "definition": "A contract defining methods a class must implement.",
+    "example": "The interface has two methods.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɪntərfeɪs/",
+    "synonyms": [
+      "contract"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Parameter",
+    "definition": "A variable passed into a function.",
+    "example": "The function takes two parameters.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pəˈræmɪtər/",
+    "synonyms": [
+      "argument"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Return",
+    "definition": "A statement that sends a value back from a function.",
+    "example": "The function returns a boolean.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "verb",
+    "pronunciation": "/rɪˈtɜːrn/",
+    "synonyms": [
+      "yield"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Boolean",
+    "definition": "A data type with only true or false values.",
+    "example": "The flag is a boolean.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbuːliən/",
+    "synonyms": [
+      "flag"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "String",
+    "definition": "A sequence of characters.",
+    "example": "The string contains a name.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/strɪŋ/",
+    "synonyms": [
+      "text"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Integer",
+    "definition": "A whole number without a fractional part.",
+    "example": "The count is an integer.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɪntɪdʒər/",
+    "synonyms": [
+      "whole number"
+    ],
+    "antonyms": [
+      "float"
+    ]
+  },
+  {
+    "englishWord": "Float",
+    "definition": "A number with a decimal point.",
+    "example": "The price is stored as a float.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/floʊt/",
+    "synonyms": [
+      "decimal"
+    ],
+    "antonyms": [
+      "integer"
+    ]
+  },
+  {
+    "englishWord": "Null",
+    "definition": "A special value meaning no value or empty.",
+    "example": "The variable is null before assignment.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/nʌl/",
+    "synonyms": [
+      "none",
+      "nil"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Constant",
+    "definition": "A value that cannot be changed after assignment.",
+    "example": "Define the constant at the top of the file.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɒnstənt/",
+    "synonyms": [
+      "immutable"
+    ],
+    "antonyms": [
+      "variable"
+    ]
+  },
+  {
+    "englishWord": "Operator",
+    "definition": "A symbol that performs an operation on values.",
+    "example": "The plus operator adds two numbers.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɒpəreɪtər/",
+    "synonyms": [
+      "symbol"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Expression",
+    "definition": "A combination of values and operators that produces a value.",
+    "example": "The expression evaluates to 42.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪkˈspreʃən/",
+    "synonyms": [
+      "formula"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Statement",
+    "definition": "A single line of code that performs an action.",
+    "example": "The return statement ends the function.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsteɪtmənt/",
+    "synonyms": [
+      "instruction"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Comment",
+    "definition": "Text in code ignored by the compiler.",
+    "example": "Add a comment to explain the logic.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɒment/",
+    "synonyms": [
+      "note"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Library",
+    "definition": "A collection of prewritten code that can be reused.",
+    "example": "Use the math library for calculations.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈlaɪbreri/",
+    "synonyms": [
+      "package"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Framework",
+    "definition": "A reusable platform that provides structure for applications.",
+    "example": "React is a popular frontend framework.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfreɪmwɜːrk/",
+    "synonyms": [
+      "platform"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "API",
+    "definition": "A set of rules that lets programs communicate.",
+    "example": "The weather API returns JSON.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌeɪ piː ˈaɪ/",
+    "synonyms": [
+      "interface"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "SDK",
+    "definition": "A set of tools for building software for a platform.",
+    "example": "Install the Android SDK.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌes diː ˈkeɪ/",
+    "synonyms": [
+      "toolkit"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "IDE",
+    "definition": "An integrated development environment for coding.",
+    "example": "VS Code is a popular IDE.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌaɪ diː ˈiː/",
+    "synonyms": [
+      "editor"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Refactor",
+    "definition": "To restructure code without changing behavior.",
+    "example": "Refactor the class to improve readability.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "verb",
+    "pronunciation": "/riːˈfæktər/",
+    "synonyms": [
+      "restructure"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Dependency",
+    "definition": "A piece of software that another program relies on.",
+    "example": "Add the dependency to package.json.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɪˈpendənsi/",
+    "synonyms": [
+      "requirement"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Module",
+    "definition": "A self-contained unit of code.",
+    "example": "Import the module at the top.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmɒdjuːl/",
+    "synonyms": [
+      "component"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Package",
+    "definition": "A collection of related modules distributed together.",
+    "example": "Install the package with npm.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpækɪdʒ/",
+    "synonyms": [
+      "bundle"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Scope",
+    "definition": "The region of code where a variable is accessible.",
+    "example": "The variable is out of scope here.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/skoʊp/",
+    "synonyms": [
+      "visibility"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Closure",
+    "definition": "A function that captures variables from its outer scope.",
+    "example": "The closure remembers the counter value.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkloʊʒər/",
+    "synonyms": [
+      "capture"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Callback",
+    "definition": "A function passed as an argument to be called later.",
+    "example": "Pass a callback to handle the response.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɔːlbæk/",
+    "synonyms": [
+      "handler"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Promise",
+    "definition": "An object representing the eventual result of an async operation.",
+    "example": "The promise resolves with the data.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈprɒmɪs/",
+    "synonyms": [
+      "future"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Async",
+    "definition": "A keyword marking a function that returns a promise.",
+    "example": "Mark the function as async.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "adj",
+    "pronunciation": "/eɪˈsɪŋk/",
+    "synonyms": [
+      "asynchronous"
+    ],
+    "antonyms": [
+      "sync"
+    ]
+  },
+  {
+    "englishWord": "Await",
+    "definition": "A keyword that pauses execution until a promise resolves.",
+    "example": "Await the fetch call.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "verb",
+    "pronunciation": "/əˈweɪt/",
+    "synonyms": [
+      "wait for"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Thread",
+    "definition": "A single sequence of executed instructions.",
+    "example": "Run the download in a background thread.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/θred/",
+    "synonyms": [
+      "task"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Concurrency",
+    "definition": "Running multiple tasks seemingly at the same time.",
+    "example": "Concurrency improves responsiveness.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kənˈkʌrənsi/",
+    "synonyms": [
+      "parallelism"
+    ],
+    "antonyms": [
+      "sequentiality"
+    ]
+  },
+  {
+    "englishWord": "Parallelism",
+    "definition": "Executing multiple tasks simultaneously.",
+    "example": "Parallelism speeds up data processing.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpærəlelɪzəm/",
+    "synonyms": [
+      "simultaneity"
+    ],
+    "antonyms": [
+      "concurrency"
+    ]
+  },
+  {
+    "englishWord": "Memory Leak",
+    "definition": "A failure to release memory that is no longer needed.",
+    "example": "The app crashes due to a memory leak.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmeməri liːk/",
+    "synonyms": [
+      "resource leak"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Garbage Collection",
+    "definition": "Automatic reclamation of memory no longer in use.",
+    "example": "Java uses garbage collection.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɡɑːrbɪdʒ kəˈlekʃən/",
+    "synonyms": [
+      "GC"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Pointer",
+    "definition": "A variable that stores the memory address of another value.",
+    "example": "The pointer points to the array.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpɔɪntər/",
+    "synonyms": [
+      "reference"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Reference",
+    "definition": "A value that refers to another object.",
+    "example": "Pass the object by reference.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈrefrəns/",
+    "synonyms": [
+      "pointer"
+    ],
+    "antonyms": [
+      "value"
+    ]
+  },
+  {
+    "englishWord": "Stack",
+    "definition": "A last-in-first-out data structure.",
+    "example": "Push the item onto the stack.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/stæk/",
+    "synonyms": [
+      "LIFO"
+    ],
+    "antonyms": [
+      "queue"
+    ]
+  },
+  {
+    "englishWord": "Heap",
+    "definition": "A region of memory used for dynamic allocation.",
+    "example": "Allocate the object on the heap.",
+    "category": "Programming",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/hiːp/",
+    "synonyms": [
+      "pool"
+    ],
+    "antonyms": [
+      "stack"
+    ]
+  },
+  {
+    "englishWord": "Type",
+    "definition": "The category of a value, such as int or string.",
+    "example": "Check the type of the variable.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/taɪp/",
+    "synonyms": [
+      "kind"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Cast",
+    "definition": "To convert a value from one type to another.",
+    "example": "Cast the number to a string.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "verb",
+    "pronunciation": "/kæst/",
+    "synonyms": [
+      "convert"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Immutability",
+    "definition": "The property of being unable to change after creation.",
+    "example": "Immutability prevents accidental modification.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪˌmjuːtəˈbɪləti/",
+    "synonyms": [
+      "read-only"
+    ],
+    "antonyms": [
+      "mutability"
+    ]
+  },
+  {
+    "englishWord": "Pure Function",
+    "definition": "A function whose output depends only on its input and has no side effects.",
+    "example": "A pure function always returns the same result.",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pjʊr ˈfʌŋkʃən/",
+    "synonyms": [
+      "deterministic function"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Array",
+    "definition": "A collection of elements stored at contiguous memory locations.",
+    "example": "The array contains ten numbers.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/əˈreɪ/",
+    "synonyms": [
+      "list"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Linked List",
+    "definition": "A sequence of nodes where each node points to the next.",
+    "example": "Insert into the linked list in constant time.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/lɪŋkt lɪst/",
+    "synonyms": [
+      "node chain"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Queue",
+    "definition": "A first-in-first-out data structure.",
+    "example": "Enqueue the task in the queue.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kjuː/",
+    "synonyms": [
+      "FIFO"
+    ],
+    "antonyms": [
+      "stack"
+    ]
+  },
+  {
+    "englishWord": "Hash Table",
+    "definition": "A data structure that maps keys to values using a hash function.",
+    "example": "The hash table stores user sessions.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/hæʃ ˈteɪbəl/",
+    "synonyms": [
+      "dictionary",
+      "map"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Tree",
+    "definition": "A hierarchical data structure with nodes and edges.",
+    "example": "The tree has a root and three children.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/triː/",
+    "synonyms": [
+      "hierarchy"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Binary Tree",
+    "definition": "A tree where each node has at most two children.",
+    "example": "Traverse the binary tree in order.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbaɪnəri triː/",
+    "synonyms": [
+      "BT"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Graph",
+    "definition": "A set of nodes connected by edges.",
+    "example": "The graph represents friendships.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɡræf/",
+    "synonyms": [
+      "network"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Node",
+    "definition": "A single element in a data structure such as a tree or graph.",
+    "example": "Each node stores a value.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/noʊd/",
+    "synonyms": [
+      "vertex"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Edge",
+    "definition": "A connection between two nodes in a graph.",
+    "example": "The edge has a weight of five.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/edʒ/",
+    "synonyms": [
+      "link"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Root",
+    "definition": "The top node of a tree.",
+    "example": "Start the traversal at the root.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ruːt/",
+    "synonyms": [
+      "top"
+    ],
+    "antonyms": [
+      "leaf"
+    ]
+  },
+  {
+    "englishWord": "Leaf",
+    "definition": "A node in a tree with no children.",
+    "example": "The leaf has no descendants.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/liːf/",
+    "synonyms": [
+      "terminal node"
+    ],
+    "antonyms": [
+      "root"
+    ]
+  },
+  {
+    "englishWord": "Traversal",
+    "definition": "The process of visiting every node in a data structure.",
+    "example": "Use in-order traversal for the binary tree.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/trəˈvɜːrsəl/",
+    "synonyms": [
+      "walk"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Sorting",
+    "definition": "Arranging elements in a particular order.",
+    "example": "Sorting the array takes O(n log n).",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsɔːrtɪŋ/",
+    "synonyms": [
+      "ordering"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Searching",
+    "definition": "Finding an element within a data structure.",
+    "example": "Binary searching is faster than linear.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsɜːrtʃɪŋ/",
+    "synonyms": [
+      "lookup"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Binary Search",
+    "definition": "A search algorithm that halves the search space each step.",
+    "example": "Binary search requires a sorted array.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbaɪnəri sɜːrtʃ/",
+    "synonyms": [
+      "logarithmic search"
+    ],
+    "antonyms": [
+      "linear search"
+    ]
+  },
+  {
+    "englishWord": "Linear Search",
+    "definition": "A search that checks each element one by one.",
+    "example": "Linear search is simple but slow.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈlɪniər sɜːrtʃ/",
+    "synonyms": [
+      "sequential search"
+    ],
+    "antonyms": [
+      "binary search"
+    ]
+  },
+  {
+    "englishWord": "Big O Notation",
+    "definition": "A notation describing the upper bound of an algorithm's complexity.",
+    "example": "The algorithm runs in Big O of n squared.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/bɪɡ oʊ noʊˈteɪʃən/",
+    "synonyms": [
+      "complexity notation"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Time Complexity",
+    "definition": "The amount of time an algorithm takes as input grows.",
+    "example": "Time complexity is O(n).",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/taɪm kəmˈpleksəti/",
+    "synonyms": [
+      "runtime complexity"
+    ],
+    "antonyms": [
+      "space complexity"
+    ]
+  },
+  {
+    "englishWord": "Space Complexity",
+    "definition": "The amount of memory an algorithm uses as input grows.",
+    "example": "Space complexity is O(1).",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/speɪs kəmˈpleksəti/",
+    "synonyms": [
+      "memory complexity"
+    ],
+    "antonyms": [
+      "time complexity"
+    ]
+  },
+  {
+    "englishWord": "Divide and Conquer",
+    "definition": "An algorithm paradigm that splits a problem into subproblems.",
+    "example": "Merge sort uses divide and conquer.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɪˈvaɪd ænd ˈkɒŋkər/",
+    "synonyms": [
+      "split and merge"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Dynamic Programming",
+    "definition": "An optimization technique that stores results of subproblems.",
+    "example": "Dynamic programming solves the knapsack problem.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/daɪˈnæmɪk ˈproʊɡræmɪŋ/",
+    "synonyms": [
+      "DP"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Greedy Algorithm",
+    "definition": "An algorithm that makes the locally optimal choice at each step.",
+    "example": "The greedy algorithm picks the cheapest edge.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɡriːdi ˈælɡəˌrɪðəm/",
+    "synonyms": [
+      "local optimum"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Backtracking",
+    "definition": "A technique that tries options and undoes choices that fail.",
+    "example": "Backtracking solves the maze.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbæktrækɪŋ/",
+    "synonyms": [
+      "trial and error"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Breadth-First Search",
+    "definition": "A graph traversal that explores neighbors level by level.",
+    "example": "Breadth-first search finds the shortest path.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/bredθ fɜːrst sɜːrtʃ/",
+    "synonyms": [
+      "BFS"
+    ],
+    "antonyms": [
+      "depth-first search"
+    ]
+  },
+  {
+    "englishWord": "Depth-First Search",
+    "definition": "A graph traversal that explores as far as possible along each branch.",
+    "example": "Depth-first search uses a stack.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/depθ fɜːrst sɜːrtʃ/",
+    "synonyms": [
+      "DFS"
+    ],
+    "antonyms": [
+      "breadth-first search"
+    ]
+  },
+  {
+    "englishWord": "Dijkstra's Algorithm",
+    "definition": "An algorithm for finding the shortest paths in a weighted graph.",
+    "example": "Dijkstra's algorithm finds the shortest route.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdaɪkstrəz ˈælɡəˌrɪðəm/",
+    "synonyms": [
+      "shortest path"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Heap Sort",
+    "definition": "A sorting algorithm that uses a binary heap.",
+    "example": "Heap sort runs in O(n log n).",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/hiːp sɔːrt/",
+    "synonyms": [
+      "in-place sort"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Merge Sort",
+    "definition": "A divide-and-conquer sorting algorithm.",
+    "example": "Merge sort is stable and fast.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/mɜːrdʒ sɔːrt/",
+    "synonyms": [
+      "stable sort"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Quick Sort",
+    "definition": "A sorting algorithm that partitions around a pivot.",
+    "example": "Quick sort is fast on average.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kwɪk sɔːrt/",
+    "synonyms": [
+      "partition sort"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Pivot",
+    "definition": "An element chosen to partition an array in quick sort.",
+    "example": "Choose the last element as the pivot.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpɪvət/",
+    "synonyms": [
+      "reference point"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Priority Queue",
+    "definition": "A queue where elements are served by priority.",
+    "example": "The priority queue returns the highest value first.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/praɪˈɒrəti kjuː/",
+    "synonyms": [
+      "heap"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Trie",
+    "definition": "A tree-like structure for storing strings efficiently.",
+    "example": "The trie supports fast prefix search.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/traɪ/",
+    "synonyms": [
+      "prefix tree"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Set",
+    "definition": "A collection of unique elements.",
+    "example": "The set contains three values.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/set/",
+    "synonyms": [
+      "collection"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Map",
+    "definition": "A collection of key-value pairs.",
+    "example": "The map stores user IDs.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/mæp/",
+    "synonyms": [
+      "dictionary",
+      "hash table"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Deque",
+    "definition": "A double-ended queue allowing insertion at both ends.",
+    "example": "Use a deque for sliding window problems.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dek/",
+    "synonyms": [
+      "double-ended queue"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Matrix",
+    "definition": "A two-dimensional array of values.",
+    "example": "Multiply the two matrices.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmeɪtrɪks/",
+    "synonyms": [
+      "grid"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Adjacency List",
+    "definition": "A graph representation listing neighbors for each node.",
+    "example": "Store the graph as an adjacency list.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/əˈdʒeɪsənsi lɪst/",
+    "synonyms": [
+      "neighbor list"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Adjacency Matrix",
+    "definition": "A graph representation using a 2D matrix.",
+    "example": "The adjacency matrix is sparse.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/əˈdʒeɪsənsi ˈmeɪtrɪks/",
+    "synonyms": [
+      "connection matrix"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Collision",
+    "definition": "When two keys hash to the same index.",
+    "example": "Handle the hash collision with chaining.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəˈlɪʒən/",
+    "synonyms": [
+      "conflict"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Chaining",
+    "definition": "A collision resolution technique using linked lists.",
+    "example": "Chaining stores colliding keys in a list.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈtʃeɪnɪŋ/",
+    "synonyms": [
+      "linking"
+    ],
+    "antonyms": [
+      "open addressing"
+    ]
+  },
+  {
+    "englishWord": "Load Factor",
+    "definition": "The ratio of stored elements to the size of a hash table.",
+    "example": "Keep the load factor below 0.75.",
+    "category": "Data Structures & Algorithms",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/loʊd ˈfæktər/",
+    "synonyms": [
+      "fill ratio"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Database",
+    "definition": "A structured set of data held in a computer.",
+    "example": "MongoDB is a popular NoSQL database.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdeɪtəbeɪs/",
+    "synonyms": [
+      "data store"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Table",
+    "definition": "A collection of rows and columns in a relational database.",
+    "example": "The users table has three columns.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈteɪbəl/",
+    "synonyms": [
+      "relation"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Row",
+    "definition": "A single record in a database table.",
+    "example": "Insert a new row into the table.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/roʊ/",
+    "synonyms": [
+      "record",
+      "tuple"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Column",
+    "definition": "A field in a database table.",
+    "example": "The email column is indexed.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɒləm/",
+    "synonyms": [
+      "field"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Primary Key",
+    "definition": "A column that uniquely identifies each row.",
+    "example": "The id column is the primary key.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpraɪməri kiː/",
+    "synonyms": [
+      "unique identifier"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Foreign Key",
+    "definition": "A column that references the primary key of another table.",
+    "example": "The user_id column is a foreign key.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfɒrən kiː/",
+    "synonyms": [
+      "reference"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Index",
+    "definition": "A data structure that speeds up data retrieval.",
+    "example": "Create an index on the email column.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɪndeks/",
+    "synonyms": [
+      "lookup table"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Query",
+    "definition": "A request for information from a database.",
+    "example": "The SQL query returned fifty rows.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkwɪri/",
+    "synonyms": [
+      "request"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Schema",
+    "definition": "The structure that defines the types and relationships of data.",
+    "example": "Define the schema before inserting data.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈskiːmə/",
+    "synonyms": [
+      "structure"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Migration",
+    "definition": "A controlled change to a database schema.",
+    "example": "Run the migration to add the new column.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/maɪˈɡreɪʃən/",
+    "synonyms": [
+      "update"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Transaction",
+    "definition": "A group of operations that must all succeed or all fail.",
+    "example": "The transaction commits both updates.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/trænˈzækʃən/",
+    "synonyms": [
+      "unit of work"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "ACID",
+    "definition": "A set of properties ensuring reliable database transactions.",
+    "example": "The database guarantees ACID properties.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈæsɪd/",
+    "synonyms": [
+      "transaction safety"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Normalization",
+    "definition": "Organizing data to reduce redundancy.",
+    "example": "Normalization prevents duplicate data.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌnɔːrməlaɪˈzeɪʃən/",
+    "synonyms": [
+      "data organization"
+    ],
+    "antonyms": [
+      "denormalization"
+    ]
+  },
+  {
+    "englishWord": "Denormalization",
+    "definition": "Combining tables to improve read performance.",
+    "example": "Denormalization speeds up queries.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/diːˌnɔːrməlaɪˈzeɪʃən/",
+    "synonyms": [
+      "data duplication"
+    ],
+    "antonyms": [
+      "normalization"
+    ]
+  },
+  {
+    "englishWord": "Join",
+    "definition": "A query operation that combines rows from two tables.",
+    "example": "Join the users and orders tables.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dʒɔɪn/",
+    "synonyms": [
+      "combine"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Aggregation",
+    "definition": "Computing summary values from a set of data.",
+    "example": "Aggregation returns the average price.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌæɡrɪˈɡeɪʃən/",
+    "synonyms": [
+      "summary"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Sharding",
+    "definition": "Splitting a database into smaller parts across servers.",
+    "example": "Sharding improves scalability.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈʃɑːrdɪŋ/",
+    "synonyms": [
+      "partitioning"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Replication",
+    "definition": "Copying data across multiple servers for reliability.",
+    "example": "Replication ensures high availability.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌreplɪˈkeɪʃən/",
+    "synonyms": [
+      "copying"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Backup",
+    "definition": "A copy of data used for recovery.",
+    "example": "Take a backup before the migration.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbækʌp/",
+    "synonyms": [
+      "copy"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "NoSQL",
+    "definition": "A class of databases that do not use relational tables.",
+    "example": "MongoDB is a NoSQL database.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌnoʊ ˈes kjuː el/",
+    "synonyms": [
+      "non-relational"
+    ],
+    "antonyms": [
+      "SQL"
+    ]
+  },
+  {
+    "englishWord": "Document",
+    "definition": "A JSON-like record in a document database.",
+    "example": "Insert the document into the collection.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdɒkjumənt/",
+    "synonyms": [
+      "record"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Collection",
+    "definition": "A group of documents in a document database.",
+    "example": "The users collection has ten documents.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəˈlekʃən/",
+    "synonyms": [
+      "table"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CRUD",
+    "definition": "The four basic operations: create, read, update, delete.",
+    "example": "Implement CRUD for the users resource.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/krʌd/",
+    "synonyms": [
+      "data operations"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "ORM",
+    "definition": "A tool that maps objects to database tables.",
+    "example": "Use an ORM to avoid raw SQL.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌoʊ ɑːr ˈem/",
+    "synonyms": [
+      "object mapper"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Connection Pool",
+    "definition": "A cache of reusable database connections.",
+    "example": "The connection pool has twenty connections.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəˈnekʃən puːl/",
+    "synonyms": [
+      "pool"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Deadlock",
+    "definition": "A situation where two transactions wait on each other forever.",
+    "example": "The deadlock caused the transaction to fail.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdedlɒk/",
+    "synonyms": [
+      "stalemate"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Isolation Level",
+    "definition": "A setting that controls how transactions see each other's changes.",
+    "example": "Set the isolation level to serializable.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌaɪsəˈleɪʃən ˈlevəl/",
+    "synonyms": [
+      "transaction isolation"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "View",
+    "definition": "A virtual table based on a query.",
+    "example": "Create a view for active users.",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/vjuː/",
+    "synonyms": [
+      "virtual table"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Trigger",
+    "definition": "A procedure that runs automatically on a data change.",
+    "example": "The trigger logs each insert.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈtrɪɡər/",
+    "synonyms": [
+      "hook"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Stored Procedure",
+    "definition": "A reusable block of SQL stored in the database.",
+    "example": "Call the stored procedure to archive data.",
+    "category": "Databases",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/stɔːrd prəˈsiːdʒər/",
+    "synonyms": [
+      "procedure"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Network",
+    "definition": "A group of connected devices that can share data.",
+    "example": "The office network has twenty computers.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈnetwɜːrk/",
+    "synonyms": [
+      "system"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Protocol",
+    "definition": "A set of rules for communication between devices.",
+    "example": "HTTP is a protocol for web communication.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈproʊtəkɒl/",
+    "synonyms": [
+      "standard"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "IP Address",
+    "definition": "A unique number identifying a device on a network.",
+    "example": "The server's IP address is 192.168.1.1.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌaɪ piː əˈdres/",
+    "synonyms": [
+      "network address"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Port",
+    "definition": "A number that identifies a specific service on a device.",
+    "example": "The web server listens on port 80.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pɔːrt/",
+    "synonyms": [
+      "channel"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Router",
+    "definition": "A device that forwards data between networks.",
+    "example": "The router connects the local network to the internet.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈruːtər/",
+    "synonyms": [
+      "gateway"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Switch",
+    "definition": "A device that connects devices within a network.",
+    "example": "The switch forwards frames to the correct port.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/swɪtʃ/",
+    "synonyms": [
+      "hub"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Packet",
+    "definition": "A small unit of data sent over a network.",
+    "example": "The packet was lost in transit.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpækɪt/",
+    "synonyms": [
+      "datagram"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Bandwidth",
+    "definition": "The maximum rate of data transfer.",
+    "example": "The video uses a lot of bandwidth.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbændwɪdθ/",
+    "synonyms": [
+      "capacity"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Latency",
+    "definition": "The delay between a request and a response.",
+    "example": "The network latency is too high.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈleɪtənsi/",
+    "synonyms": [
+      "delay"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Throughput",
+    "definition": "The actual rate of data transferred.",
+    "example": "Throughput dropped during peak hours.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈθruːpʊt/",
+    "synonyms": [
+      "rate"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "TCP",
+    "definition": "A reliable connection-oriented transport protocol.",
+    "example": "TCP guarantees delivery of packets.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌtiː siː ˈpiː/",
+    "synonyms": [
+      "transmission control protocol"
+    ],
+    "antonyms": [
+      "UDP"
+    ]
+  },
+  {
+    "englishWord": "UDP",
+    "definition": "A connectionless transport protocol that does not guarantee delivery.",
+    "example": "UDP is used for live video streaming.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌjuː diː ˈpiː/",
+    "synonyms": [
+      "user datagram protocol"
+    ],
+    "antonyms": [
+      "TCP"
+    ]
+  },
+  {
+    "englishWord": "HTTP",
+    "definition": "The protocol used for transferring web pages.",
+    "example": "The browser sends an HTTP request.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌeɪtʃ tiː tiː ˈpiː/",
+    "synonyms": [
+      "hypertext transfer protocol"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "HTTPS",
+    "definition": "HTTP with encryption for secure communication.",
+    "example": "Always use HTTPS for login pages.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌeɪtʃ tiː tiː piː ˈes/",
+    "synonyms": [
+      "secure HTTP"
+    ],
+    "antonyms": [
+      "HTTP"
+    ]
+  },
+  {
+    "englishWord": "DNS",
+    "definition": "A system that translates domain names to IP addresses.",
+    "example": "DNS resolves the domain to an IP.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdiː en ˈes/",
+    "synonyms": [
+      "domain name system"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "URL",
+    "definition": "The address of a resource on the web.",
+    "example": "Copy the URL into the browser.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌjuː ɑːr ˈel/",
+    "synonyms": [
+      "web address"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Firewall",
+    "definition": "A system that monitors and controls network traffic.",
+    "example": "The firewall blocked the request.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfaɪərwɔːl/",
+    "synonyms": [
+      "security barrier"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Proxy",
+    "definition": "A server that acts as an intermediary between clients and servers.",
+    "example": "The proxy caches web content.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈprɒksi/",
+    "synonyms": [
+      "intermediary"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Load Balancer",
+    "definition": "A device that distributes traffic across multiple servers.",
+    "example": "The load balancer routes requests evenly.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/loʊd ˈbælənsər/",
+    "synonyms": [
+      "traffic distributor"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Subnet",
+    "definition": "A logical subdivision of an IP network.",
+    "example": "The subnet mask defines the range.",
+    "category": "Computer Networks",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsʌbnet/",
+    "synonyms": [
+      "subnetwork"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Gateway",
+    "definition": "A node that connects two networks.",
+    "example": "The gateway forwards traffic to the internet.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɡeɪtweɪ/",
+    "synonyms": [
+      "router"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Ethernet",
+    "definition": "A family of wired networking technologies.",
+    "example": "Connect via Ethernet for stability.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈiːθərnet/",
+    "synonyms": [
+      "wired network"
+    ],
+    "antonyms": [
+      "Wi-Fi"
+    ]
+  },
+  {
+    "englishWord": "Wi-Fi",
+    "definition": "A wireless networking technology.",
+    "example": "The Wi-Fi signal is weak here.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈwaɪ faɪ/",
+    "synonyms": [
+      "wireless"
+    ],
+    "antonyms": [
+      "Ethernet"
+    ]
+  },
+  {
+    "englishWord": "MAC Address",
+    "definition": "A unique hardware identifier for a network interface.",
+    "example": "Each device has a unique MAC address.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/mæk əˈdres/",
+    "synonyms": [
+      "hardware address"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CDN",
+    "definition": "A network of servers that delivers content from nearby locations.",
+    "example": "The CDN speeds up image loading.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌsiː diː ˈen/",
+    "synonyms": [
+      "content delivery network"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "VPN",
+    "definition": "A secure private connection over a public network.",
+    "example": "Use a VPN for remote access.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌviː piː ˈen/",
+    "synonyms": [
+      "virtual private network"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Socket",
+    "definition": "An endpoint for sending or receiving data over a network.",
+    "example": "The socket listens for incoming connections.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsɒkɪt/",
+    "synonyms": [
+      "endpoint"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Handshake",
+    "definition": "The initial exchange between two communicating devices.",
+    "example": "The TCP handshake has three steps.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈhændʃeɪk/",
+    "synonyms": [
+      "negotiation"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Ping",
+    "definition": "A command that tests connectivity and round-trip time.",
+    "example": "Ping the server to check latency.",
+    "category": "Computer Networks",
+    "difficulty": "Beginner",
+    "partOfSpeech": "verb",
+    "pronunciation": "/pɪŋ/",
+    "synonyms": [
+      "test"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Traceroute",
+    "definition": "A tool that shows the path packets take to a destination.",
+    "example": "Run traceroute to find the failing hop.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈtreɪsruːt/",
+    "synonyms": [
+      "path trace"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "NAT",
+    "definition": "A technique that translates private IP addresses to public ones.",
+    "example": "NAT lets many devices share one public IP.",
+    "category": "Computer Networks",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/næt/",
+    "synonyms": [
+      "network address translation"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "DHCP",
+    "definition": "A protocol that automatically assigns IP addresses.",
+    "example": "DHCP assigned the device an address.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdiː eɪtʃ siː ˈpiː/",
+    "synonyms": [
+      "address assignment"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "SSL/TLS",
+    "definition": "Protocols that encrypt data between clients and servers.",
+    "example": "SSL/TLS secures the connection.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌes es el tiː el es/",
+    "synonyms": [
+      "encryption protocol"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "WebSocket",
+    "definition": "A protocol for full-duplex communication over a single connection.",
+    "example": "WebSocket enables real-time chat.",
+    "category": "Computer Networks",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈwebˌsɒkɪt/",
+    "synonyms": [
+      "full-duplex"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "REST",
+    "definition": "An architectural style for web APIs using HTTP methods.",
+    "example": "The REST API exposes user resources.",
+    "category": "Computer Networks",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rest/",
+    "synonyms": [
+      "representational state transfer"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Encryption",
+    "definition": "Converting data into a code to prevent unauthorized access.",
+    "example": "End-to-end encryption keeps messages secure.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪnˈkrɪpʃən/",
+    "synonyms": [
+      "encoding"
+    ],
+    "antonyms": [
+      "decryption"
+    ]
+  },
+  {
+    "englishWord": "Decryption",
+    "definition": "Converting encrypted data back to its original form.",
+    "example": "Decryption requires the correct key.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/diːˈkrɪpʃən/",
+    "synonyms": [
+      "decoding"
+    ],
+    "antonyms": [
+      "encryption"
+    ]
+  },
+  {
+    "englishWord": "Cipher",
+    "definition": "An algorithm used for encryption or decryption.",
+    "example": "AES is a strong cipher.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsaɪfər/",
+    "synonyms": [
+      "algorithm"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Key",
+    "definition": "A secret value used to encrypt or decrypt data.",
+    "example": "Store the private key securely.",
+    "category": "Cybersecurity",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kiː/",
+    "synonyms": [
+      "secret"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Hash",
+    "definition": "A fixed-size value derived from data, used for integrity.",
+    "example": "The password is stored as a hash.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/hæʃ/",
+    "synonyms": [
+      "digest"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Salt",
+    "definition": "Random data added to a password before hashing.",
+    "example": "Add a salt to each password hash.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/sɔːlt/",
+    "synonyms": [
+      "randomizer"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Authentication",
+    "definition": "The process of verifying a user's identity.",
+    "example": "Authentication requires a password.",
+    "category": "Cybersecurity",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɔːˌθentɪˈkeɪʃən/",
+    "synonyms": [
+      "verification"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Authorization",
+    "definition": "The process of determining what a user is allowed to do.",
+    "example": "Authorization controls access to resources.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌɔːθəraɪˈzeɪʃən/",
+    "synonyms": [
+      "permission"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Token",
+    "definition": "A piece of data used to authenticate a user or request.",
+    "example": "Send the token in the Authorization header.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈtoʊkən/",
+    "synonyms": [
+      "credential"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "JWT",
+    "definition": "A compact, URL-safe token format for authentication.",
+    "example": "The JWT contains the user ID.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdʒeɪ dʌbəljuː ˈtiː/",
+    "synonyms": [
+      "JSON web token"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "OAuth",
+    "definition": "An open standard for access delegation.",
+    "example": "OAuth lets users log in with Google.",
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈoʊɔːθ/",
+    "synonyms": [
+      "access delegation"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Phishing",
+    "definition": "A fraudulent attempt to obtain sensitive information.",
+    "example": "The phishing email looked legitimate.",
+    "category": "Cybersecurity",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfɪʃɪŋ/",
+    "synonyms": [
+      "scam"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Malware",
+    "definition": "Software designed to damage or gain unauthorized access.",
+    "example": "The malware spread through email attachments.",
+    "category": "Cybersecurity",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmælweər/",
+    "synonyms": [
+      "malicious software"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Virus",
+    "definition": "A type of malware that replicates itself.",
+    "example": "The virus infected the system files.",
+    "category": "Cybersecurity",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈvaɪrəs/",
+    "synonyms": [
+      "infection"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Trojan",
+    "definition": "Malware disguised as legitimate software.",
+    "example": "The Trojan stole login credentials.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈtroʊdʒən/",
+    "synonyms": [
+      "disguised malware"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Ransomware",
+    "definition": "Malware that encrypts data and demands payment.",
+    "example": "Ransomware locked the company's files.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈrænsəmweər/",
+    "synonyms": [
+      "extortion malware"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Spyware",
+    "definition": "Software that secretly collects user information.",
+    "example": "Spyware monitored the user's keystrokes.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈspaɪweər/",
+    "synonyms": [
+      "tracking software"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Vulnerability",
+    "definition": "A weakness that can be exploited by a threat.",
+    "example": "The team patched the vulnerability.",
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌvʌlnərəˈbɪləti/",
+    "synonyms": [
+      "weakness"
+    ],
+    "antonyms": [
+      "strength"
+    ]
+  },
+  {
+    "englishWord": "Exploit",
+    "definition": "A piece of code that takes advantage of a vulnerability.",
+    "example": "The exploit allowed remote code execution.",
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈeksplɔɪt/",
+    "synonyms": [
+      "attack"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Zero-Day",
+    "definition": "A vulnerability unknown to the vendor.",
+    "example": "The zero-day attack was hard to detect.",
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈzɪroʊ deɪ/",
+    "synonyms": [
+      "unknown vulnerability"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Penetration Testing",
+    "definition": "Simulated attacks to find security weaknesses.",
+    "example": "Penetration testing revealed three issues.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌpenɪˈtreɪʃən ˈtestɪŋ/",
+    "synonyms": [
+      "pen test"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Brute Force",
+    "definition": "An attack that tries all possible combinations.",
+    "example": "The brute force attack took hours.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/bruːt fɔːrs/",
+    "synonyms": [
+      "exhaustive search"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "SQL Injection",
+    "definition": "An attack that inserts malicious SQL into queries.",
+    "example": "SQL injection can expose the database.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌes kjuː el ɪnˈdʒekʃən/",
+    "synonyms": [
+      "SQLi"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "XSS",
+    "definition": "An attack that injects malicious scripts into web pages.",
+    "example": "XSS can steal session cookies.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌeks es ˈes/",
+    "synonyms": [
+      "cross-site scripting"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CSRF",
+    "definition": "An attack that tricks users into performing unwanted actions.",
+    "example": "CSRF tokens prevent forged requests.",
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌsiː es ɑːr ˈef/",
+    "synonyms": [
+      "cross-site request forgery"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Man-in-the-Middle",
+    "definition": "An attack where the attacker intercepts communication.",
+    "example": "HTTPS prevents man-in-the-middle attacks.",
+    "category": "Cybersecurity",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/mæn ɪn ðə ˈmɪdəl/",
+    "synonyms": [
+      "MITM"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "DoS",
+    "definition": "An attack that makes a service unavailable.",
+    "example": "The DoS attack flooded the server.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdiː oʊ ˈes/",
+    "synonyms": [
+      "denial of service"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "DDoS",
+    "definition": "A distributed denial-of-service attack from many sources.",
+    "example": "The DDoS attack overwhelmed the network.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdiː diː oʊ ˈes/",
+    "synonyms": [
+      "distributed denial of service"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Access Control",
+    "definition": "The process of restricting access to resources.",
+    "example": "Access control lists define permissions.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈækses kənˈtroʊl/",
+    "synonyms": [
+      "permission control"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Audit Log",
+    "definition": "A record of system events for security review.",
+    "example": "The audit log shows all logins.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɔːdɪt lɔːɡ/",
+    "synonyms": [
+      "event log"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Sandbox",
+    "definition": "An isolated environment for running untrusted code.",
+    "example": "Run the test in a sandbox.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsændbɒks/",
+    "synonyms": [
+      "isolated environment"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Least Privilege",
+    "definition": "The principle of granting only the minimum necessary permissions.",
+    "example": "Apply least privilege to service accounts.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/liːst ˈprɪvəlɪdʒ/",
+    "synonyms": [
+      "minimal access"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Two-Factor Authentication",
+    "definition": "A security process requiring two forms of identification.",
+    "example": "Two-factor authentication adds an OTP.",
+    "category": "Cybersecurity",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/tuː ˈfæktər ɔːˌθentɪˈkeɪʃən/",
+    "synonyms": [
+      "2FA"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Certificate",
+    "definition": "A digital document that verifies the identity of a server.",
+    "example": "The SSL certificate expired.",
+    "category": "Cybersecurity",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/sərˈtɪfɪkət/",
+    "synonyms": [
+      "digital certificate"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Operating System",
+    "definition": "Software that manages hardware and provides services to applications.",
+    "example": "Linux is a popular operating system.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɒpəreɪtɪŋ ˈsɪstəm/",
+    "synonyms": [
+      "OS"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Kernel",
+    "definition": "The core component of an operating system.",
+    "example": "The kernel manages memory and processes.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɜːrnəl/",
+    "synonyms": [
+      "core"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Process",
+    "definition": "A running instance of a program.",
+    "example": "The process uses 50 MB of memory.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈprɒses/",
+    "synonyms": [
+      "task"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Scheduler",
+    "definition": "The component that decides which process runs next.",
+    "example": "The scheduler prioritizes interactive processes.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈskedʒuːlər/",
+    "synonyms": [
+      "dispatcher"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Context Switch",
+    "definition": "The process of saving and restoring a process's state.",
+    "example": "Frequent context switches reduce performance.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɒntekst swɪtʃ/",
+    "synonyms": [
+      "task switch"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Mutex",
+    "definition": "A lock that allows only one thread to access a resource.",
+    "example": "Acquire the mutex before updating the counter.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmjuːteks/",
+    "synonyms": [
+      "lock"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Semaphore",
+    "definition": "A synchronization primitive that controls access to a shared resource.",
+    "example": "The semaphore limits concurrent connections.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈseməfɔːr/",
+    "synonyms": [
+      "signal"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Virtual Memory",
+    "definition": "Memory that appears larger than physical RAM by using disk space.",
+    "example": "Virtual memory prevents out-of-memory errors.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈvɜːrtʃuəl ˈmeməri/",
+    "synonyms": [
+      "paged memory"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Page",
+    "definition": "A fixed-size block of memory used in virtual memory.",
+    "example": "The page was swapped to disk.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/peɪdʒ/",
+    "synonyms": [
+      "memory block"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Page Fault",
+    "definition": "An event when a requested page is not in physical memory.",
+    "example": "The page fault caused a disk read.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/peɪdʒ fɔːlt/",
+    "synonyms": [
+      "memory miss"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "File System",
+    "definition": "The method an operating system uses to store and organize files.",
+    "example": "NTFS is a Windows file system.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/faɪl ˈsɪstəm/",
+    "synonyms": [
+      "storage system"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Directory",
+    "definition": "A container for files and other directories.",
+    "example": "Create a new directory for the project.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dəˈrektəri/",
+    "synonyms": [
+      "folder"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Path",
+    "definition": "The location of a file or directory in the file system.",
+    "example": "The path points to the config file.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pæθ/",
+    "synonyms": [
+      "location"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Permission",
+    "definition": "The right to access or modify a file or resource.",
+    "example": "The user lacks write permission.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pərˈmɪʃən/",
+    "synonyms": [
+      "access right"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Shell",
+    "definition": "A command-line interface for interacting with the operating system.",
+    "example": "Use the shell to run scripts.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ʃel/",
+    "synonyms": [
+      "terminal"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Command",
+    "definition": "An instruction given to the operating system.",
+    "example": "The command lists all files.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəˈmænd/",
+    "synonyms": [
+      "instruction"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Daemon",
+    "definition": "A background process that runs without user interaction.",
+    "example": "The daemon listens for network requests.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdiːmən/",
+    "synonyms": [
+      "service"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Service",
+    "definition": "A background program that provides functionality.",
+    "example": "Start the database service.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsɜːrvɪs/",
+    "synonyms": [
+      "daemon"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Interrupt",
+    "definition": "A signal that tells the CPU to pause current work.",
+    "example": "The timer interrupt triggers the scheduler.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈɪntərʌpt/",
+    "synonyms": [
+      "signal"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "System Call",
+    "definition": "A request from a program to the operating system kernel.",
+    "example": "The program uses a system call to read the file.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsɪstəm kɔːl/",
+    "synonyms": [
+      "syscall"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Buffer",
+    "definition": "A temporary storage area for data during transfer.",
+    "example": "The buffer holds incoming packets.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbʌfər/",
+    "synonyms": [
+      "cache"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Cache",
+    "definition": "A fast storage layer that holds frequently used data.",
+    "example": "The CPU cache speeds up access.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kæʃ/",
+    "synonyms": [
+      "fast storage"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Swap",
+    "definition": "Moving data between RAM and disk to free memory.",
+    "example": "The system started to swap under load.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "verb",
+    "pronunciation": "/swɒp/",
+    "synonyms": [
+      "page out"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Boot",
+    "definition": "The process of starting a computer and loading the operating system.",
+    "example": "The system boots in ten seconds.",
+    "category": "Operating Systems",
+    "difficulty": "Beginner",
+    "partOfSpeech": "verb",
+    "pronunciation": "/buːt/",
+    "synonyms": [
+      "startup"
+    ],
+    "antonyms": [
+      "shutdown"
+    ]
+  },
+  {
+    "englishWord": "Bootloader",
+    "definition": "A program that loads the operating system at startup.",
+    "example": "The bootloader shows a menu.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbuːtloʊdər/",
+    "synonyms": [
+      "loader"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Driver",
+    "definition": "Software that allows the OS to communicate with hardware.",
+    "example": "Install the graphics driver.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdraɪvər/",
+    "synonyms": [
+      "device driver"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Symmetric Multiprocessing",
+    "definition": "A system where multiple CPUs share memory.",
+    "example": "Symmetric multiprocessing improves throughput.",
+    "category": "Operating Systems",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/sɪˈmetrɪk ˌmʌltiˈproʊsesɪŋ/",
+    "synonyms": [
+      "SMP"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Container",
+    "definition": "An isolated environment that packages an application and its dependencies.",
+    "example": "Run the app in a container.",
+    "category": "Operating Systems",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kənˈteɪnər/",
+    "synonyms": [
+      "sandbox"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "HTML",
+    "definition": "The standard markup language for web pages.",
+    "example": "The HTML defines the page structure.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌeɪtʃ tiː em ˈel/",
+    "synonyms": [
+      "markup"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CSS",
+    "definition": "The language used to style web pages.",
+    "example": "CSS controls colors and layout.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌsiː es ˈes/",
+    "synonyms": [
+      "stylesheet"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "JavaScript",
+    "definition": "A programming language for interactive web pages.",
+    "example": "JavaScript handles the button click.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdʒɑːvəskrɪpt/",
+    "synonyms": [
+      "JS"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "DOM",
+    "definition": "A tree representation of a web page that scripts can manipulate.",
+    "example": "The DOM updates when the data changes.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɒm/",
+    "synonyms": [
+      "document object model"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Frontend",
+    "definition": "The part of a web application users interact with.",
+    "example": "The frontend is built with React.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfrʌntend/",
+    "synonyms": [
+      "client side"
+    ],
+    "antonyms": [
+      "backend"
+    ]
+  },
+  {
+    "englishWord": "Backend",
+    "definition": "The server-side part of a web application.",
+    "example": "The backend handles authentication.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbækend/",
+    "synonyms": [
+      "server side"
+    ],
+    "antonyms": [
+      "frontend"
+    ]
+  },
+  {
+    "englishWord": "Endpoint",
+    "definition": "A specific URL where an API can be accessed.",
+    "example": "The /users endpoint returns all users.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈendpɔɪnt/",
+    "synonyms": [
+      "route"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Request",
+    "definition": "A message sent by a client to a server.",
+    "example": "The request includes the auth token.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rɪˈkwest/",
+    "synonyms": [
+      "call"
+    ],
+    "antonyms": [
+      "response"
+    ]
+  },
+  {
+    "englishWord": "Response",
+    "definition": "A message sent by a server back to a client.",
+    "example": "The response contains JSON data.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rɪˈspɒns/",
+    "synonyms": [
+      "reply"
+    ],
+    "antonyms": [
+      "request"
+    ]
+  },
+  {
+    "englishWord": "Status Code",
+    "definition": "A number indicating the result of an HTTP request.",
+    "example": "The status code 404 means not found.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈsteɪtəs koʊd/",
+    "synonyms": [
+      "HTTP code"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "JSON",
+    "definition": "A lightweight data format for exchanging information.",
+    "example": "The API returns a JSON object.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈdʒeɪsən/",
+    "synonyms": [
+      "data format"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Cookie",
+    "definition": "A small piece of data stored by the browser.",
+    "example": "The cookie stores the session ID.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkʊki/",
+    "synonyms": [
+      "browser data"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Session",
+    "definition": "A period of interaction between a user and a website.",
+    "example": "The session expires after an hour.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈseʃən/",
+    "synonyms": [
+      "interaction"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CORS",
+    "definition": "A mechanism that controls cross-origin requests.",
+    "example": "CORS blocked the API call.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kɔːrz/",
+    "synonyms": [
+      "cross-origin policy"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Middleware",
+    "definition": "Software that runs between the request and the response.",
+    "example": "The middleware logs every request.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmɪdlweər/",
+    "synonyms": [
+      "interceptor"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Route",
+    "definition": "A mapping from a URL path to a handler.",
+    "example": "The route handles GET /users.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ruːt/",
+    "synonyms": [
+      "path"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Template",
+    "definition": "A reusable pattern for generating HTML.",
+    "example": "The template renders the user list.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈtemplət/",
+    "synonyms": [
+      "pattern"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Component",
+    "definition": "A reusable UI building block.",
+    "example": "The button component is reused.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəmˈpoʊnənt/",
+    "synonyms": [
+      "module"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "State",
+    "definition": "Data that determines how a UI renders.",
+    "example": "The state holds the current user.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/steɪt/",
+    "synonyms": [
+      "data"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Props",
+    "definition": "Read-only data passed into a component.",
+    "example": "Pass the title as props.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/prɒps/",
+    "synonyms": [
+      "properties"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Hook",
+    "definition": "A function that lets components use state and lifecycle features.",
+    "example": "Use the useState hook.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/hʊk/",
+    "synonyms": [
+      "callback"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Bundle",
+    "definition": "A file containing all the code and assets of a web app.",
+    "example": "The bundle is 200 KB.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbʌndəl/",
+    "synonyms": [
+      "package"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Minify",
+    "definition": "To reduce code size by removing whitespace and comments.",
+    "example": "Minify the JavaScript before deployment.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "verb",
+    "pronunciation": "/ˈmɪnɪfaɪ/",
+    "synonyms": [
+      "compress"
+    ],
+    "antonyms": [
+      "beautify"
+    ]
+  },
+  {
+    "englishWord": "Deployment",
+    "definition": "The process of publishing an application to a server.",
+    "example": "The deployment takes five minutes.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɪˈplɔɪmənt/",
+    "synonyms": [
+      "release"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Hosting",
+    "definition": "The service that stores and serves a website.",
+    "example": "The hosting provider offers free SSL.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈhoʊstɪŋ/",
+    "synonyms": [
+      "server service"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Domain",
+    "definition": "The human-readable address of a website.",
+    "example": "The domain expires next year.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dəˈmeɪn/",
+    "synonyms": [
+      "web address"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "SSR",
+    "definition": "Rendering web pages on the server before sending them to the client.",
+    "example": "SSR improves SEO and initial load.",
+    "category": "Web Development",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌes es ˈɑːr/",
+    "synonyms": [
+      "server-side rendering"
+    ],
+    "antonyms": [
+      "CSR"
+    ]
+  },
+  {
+    "englishWord": "SPA",
+    "definition": "A web app that loads a single HTML page and updates dynamically.",
+    "example": "The SPA avoids full page reloads.",
+    "category": "Web Development",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌes piː ˈeɪ/",
+    "synonyms": [
+      "single-page application"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Version Control",
+    "definition": "A system that tracks changes to code over time.",
+    "example": "Git is a version control system.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈvɜːrʒən kənˈtroʊl/",
+    "synonyms": [
+      "source control"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Repository",
+    "definition": "A central location where code is stored and managed.",
+    "example": "Push your changes to the repository.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rɪˈpɒzɪtɔːri/",
+    "synonyms": [
+      "repo"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Commit",
+    "definition": "A recorded snapshot of changes in version control.",
+    "example": "Commit the fix with a message.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kəˈmɪt/",
+    "synonyms": [
+      "snapshot"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Branch",
+    "definition": "An independent line of development in version control.",
+    "example": "Create a branch for the new feature.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/bræntʃ/",
+    "synonyms": [
+      "line"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Merge",
+    "definition": "Combining changes from different branches.",
+    "example": "Merge the feature branch into main.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "verb",
+    "pronunciation": "/mɜːrdʒ/",
+    "synonyms": [
+      "combine"
+    ],
+    "antonyms": [
+      "split"
+    ]
+  },
+  {
+    "englishWord": "Pull Request",
+    "definition": "A request to review and merge code changes.",
+    "example": "Open a pull request for review.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pʊl rɪˈkwest/",
+    "synonyms": [
+      "PR"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Conflict",
+    "definition": "A situation where two changes cannot be automatically merged.",
+    "example": "Resolve the merge conflict manually.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɒnflɪkt/",
+    "synonyms": [
+      "clash"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CI/CD",
+    "definition": "Automated processes for building, testing, and deploying code.",
+    "example": "CI/CD runs tests on every push.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌsiː aɪ siː ˈdiː/",
+    "synonyms": [
+      "continuous integration"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Unit Test",
+    "definition": "A test that verifies a single unit of code.",
+    "example": "Write a unit test for the function.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈjuːnɪt test/",
+    "synonyms": [
+      "component test"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Integration Test",
+    "definition": "A test that verifies multiple components work together.",
+    "example": "The integration test covers the API.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌɪntɪˈɡreɪʃən test/",
+    "synonyms": [
+      "system test"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Regression",
+    "definition": "A bug that reappears after a change.",
+    "example": "The regression broke the login flow.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rɪˈɡreʃən/",
+    "synonyms": [
+      "reappearance"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Refactoring",
+    "definition": "Restructuring code without changing behavior.",
+    "example": "Refactoring improved readability.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/riːˈfæktərɪŋ/",
+    "synonyms": [
+      "restructuring"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Technical Debt",
+    "definition": "The cost of poor design that must be paid later.",
+    "example": "The shortcut created technical debt.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈteknɪkəl det/",
+    "synonyms": [
+      "code debt"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Code Review",
+    "definition": "The process of examining code for quality and bugs.",
+    "example": "The code review found two issues.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/koʊd rɪˈvjuː/",
+    "synonyms": [
+      "peer review"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Agile",
+    "definition": "An iterative approach to software development.",
+    "example": "The team follows Agile practices.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "adj",
+    "pronunciation": "/ˈædʒaɪl/",
+    "synonyms": [
+      "iterative"
+    ],
+    "antonyms": [
+      "waterfall"
+    ]
+  },
+  {
+    "englishWord": "Scrum",
+    "definition": "An Agile framework with short development sprints.",
+    "example": "The Scrum team meets daily.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/skrʌm/",
+    "synonyms": [
+      "sprint framework"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Sprint",
+    "definition": "A short, fixed period of development work.",
+    "example": "The sprint lasts two weeks.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/sprɪnt/",
+    "synonyms": [
+      "iteration"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Backlog",
+    "definition": "A prioritized list of work to be done.",
+    "example": "Add the feature to the backlog.",
+    "category": "Software Engineering",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbæklɒɡ/",
+    "synonyms": [
+      "task list"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Deployment Pipeline",
+    "definition": "The automated sequence of steps from code to production.",
+    "example": "The deployment pipeline runs tests first.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɪˈplɔɪmənt ˈpaɪplaɪn/",
+    "synonyms": [
+      "build pipeline"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Rollback",
+    "definition": "Reverting to a previous version after a problem.",
+    "example": "The rollback restored the last stable version.",
+    "category": "Software Engineering",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈroʊlbæk/",
+    "synonyms": [
+      "revert"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "CPU",
+    "definition": "The central processing unit that executes instructions.",
+    "example": "The CPU runs at 3.5 GHz.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌsiː piː ˈjuː/",
+    "synonyms": [
+      "processor"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "GPU",
+    "definition": "A processor optimized for parallel computations.",
+    "example": "The GPU accelerates machine learning.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdʒiː piː ˈjuː/",
+    "synonyms": [
+      "graphics card"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "RAM",
+    "definition": "Fast, volatile memory used for active programs.",
+    "example": "The system has 16 GB of RAM.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ræm/",
+    "synonyms": [
+      "memory"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "ROM",
+    "definition": "Non-volatile memory that cannot be easily modified.",
+    "example": "The firmware is stored in ROM.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/rɒm/",
+    "synonyms": [
+      "read-only memory"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Register",
+    "definition": "A small, very fast storage location inside the CPU.",
+    "example": "The value is held in a register.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈredʒɪstər/",
+    "synonyms": [
+      "CPU storage"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Bus",
+    "definition": "A communication pathway between computer components.",
+    "example": "The data bus transfers 64 bits at once.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/bʌs/",
+    "synonyms": [
+      "channel"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Motherboard",
+    "definition": "The main circuit board that connects all components.",
+    "example": "The motherboard has four RAM slots.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈmʌðərbɔːrd/",
+    "synonyms": [
+      "mainboard"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Clock",
+    "definition": "The signal that synchronizes operations in a processor.",
+    "example": "The clock speed is 3 GHz.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/klɒk/",
+    "synonyms": [
+      "timing signal"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Instruction Set",
+    "definition": "The set of commands a processor can execute.",
+    "example": "ARM and x86 are instruction sets.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɪnˈstrʌkʃən set/",
+    "synonyms": [
+      "ISA"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Pipeline",
+    "definition": "A technique that overlaps instruction execution stages.",
+    "example": "The pipeline improves throughput.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpaɪplaɪn/",
+    "synonyms": [
+      "execution line"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Core",
+    "definition": "An independent processing unit within a CPU.",
+    "example": "The CPU has eight cores.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/kɔːr/",
+    "synonyms": [
+      "processing unit"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "SSD",
+    "definition": "A solid-state drive that stores data without moving parts.",
+    "example": "The SSD boots the system in seconds.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌes es ˈdiː/",
+    "synonyms": [
+      "solid-state drive"
+    ],
+    "antonyms": [
+      "HDD"
+    ]
+  },
+  {
+    "englishWord": "HDD",
+    "definition": "A hard disk drive that stores data on magnetic platters.",
+    "example": "The HDD offers large capacity at low cost.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌeɪtʃ diː ˈdiː/",
+    "synonyms": [
+      "hard disk"
+    ],
+    "antonyms": [
+      "SSD"
+    ]
+  },
+  {
+    "englishWord": "Firmware",
+    "definition": "Software permanently stored in hardware.",
+    "example": "Update the firmware to fix the bug.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈfɜːrmweər/",
+    "synonyms": [
+      "embedded software"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "BIOS",
+    "definition": "Firmware that initializes hardware during boot.",
+    "example": "The BIOS checks the memory at startup.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈbaɪoʊs/",
+    "synonyms": [
+      "basic input output system"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Peripheral",
+    "definition": "A device connected to a computer for input or output.",
+    "example": "The keyboard is a peripheral.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Beginner",
+    "partOfSpeech": "noun",
+    "pronunciation": "/pəˈrɪfərəl/",
+    "synonyms": [
+      "accessory"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "DMA",
+    "definition": "A feature that lets devices access memory without the CPU.",
+    "example": "DMA speeds up disk transfers.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Advanced",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌdiː em ˈeɪ/",
+    "synonyms": [
+      "direct memory access"
+    ],
+    "antonyms": []
+  },
+  {
+    "englishWord": "Virtualization",
+    "definition": "Running multiple virtual systems on one physical machine.",
+    "example": "Virtualization reduces hardware costs.",
+    "category": "Computer Architecture & Hardware",
+    "difficulty": "Intermediate",
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˌvɜːrtʃuəlaɪˈzeɪʃən/",
+    "synonyms": [
+      "VM"
+    ],
+    "antonyms": []
+  }
+]
